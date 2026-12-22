@@ -1,0 +1,68 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/views/CompanyView.astro"
+        ],
+        "createdAt": "2026-12-22T10:02:17.288Z",
+        "reason": "Claude: false positive, Img.astro takes a name prop and always emits a src; verified in dist"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/views/BuildingView.astro"
+        ],
+        "createdAt": "2026-12-22T10:02:17.298Z",
+        "reason": "Claude: false positive, Img.astro takes a name prop and always emits a src; verified in dist"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/home/BuildingShowcase.astro"
+        ],
+        "createdAt": "2026-12-22T10:02:17.309Z",
+        "reason": "Claude: false positive, Img.astro emits a src; later gallery slides use data-src, which the component's script swaps in; files verified"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/pages/about/index.astro"
+        ],
+        "createdAt": "2026-12-22T10:02:17.320Z",
+        "reason": "Claude: false positive, Img.astro takes a name prop and always emits a src; verified in dist"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/views/TerritoryView.astro"
+        ],
+        "createdAt": "2026-12-22T10:02:17.330Z",
+        "reason": "Claude: false positive, Img.astro takes a name prop and always emits a src; verified in dist"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/views/AboutView.astro"
+        ],
+        "createdAt": "2026-12-22T10:02:17.340Z",
+        "reason": "Claude: false positive, Img.astro takes a name prop and always emits a src; verified in dist"
+      },
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-22T10:02:17.351Z",
+        "reason": "Claude: existing site typeface; user asked for no UI changes in this move"
+      }
+    ]
+  }
+}
