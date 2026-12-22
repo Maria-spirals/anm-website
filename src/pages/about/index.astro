@@ -1,0 +1,607 @@
+---
+/**
+ * «О компании» — one page (Russian only).
+ *
+ * Merges /about/, /about/company/ and /territory/ into one route, dropping the
+ * sections that already appear on the landing page (the amenities index and the
+ * interactive territory map) and the ones that restate each other («Принципы
+ * работы» ≈ «Профессионалы профессионалам»). What remains is what the landing
+ * does NOT cover: who we are, the city-scale location, the tenants, the
+ * history, and the questions search engines are asked.
+ *
+ * Replaces the previous three-page structure (the English site still has it).
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHeader from '@components/PageHeader.astro';
+import Img from '@components/Img.astro';
+import InteractiveMapIsland from '@components/InteractiveMapIsland.astro';
+import ManagementServices from '@components/sections/ManagementServices.astro';
+import TrustSection from '@components/sections/TrustSection.astro';
+import FaqSection from '@components/sections/FaqSection.astro';
+import LocationContacts from '@components/LocationContacts.astro';
+import ContactCTA from '@components/ContactCTA.astro';
+import { buildings } from '@data/buildings';
+import { absoluteUrl } from '@utils/seo';
+
+const t = {
+  /* The merged page inherits two intents — «о компании» and «локация/офисы
+     у Елизаровской» — so the title has to carry both without reading as spam. */
+  title: 'О компании и территория АНМ — бизнес-центры у м. Елизаровская | Александро-Невская Мануфактура',
+  description:
+    'АНМ — девелоперская и управляющая компания с 20-летним опытом. Два бизнес-центра на набережной Невы в 9 минутах от метро Елизаровская: 21 376 м² под управлением, 328 машиномест, более 80 компаний-арендаторов. История территории с 1837 года.',
+  crumbs: [{ label: 'Главная', href: '/' }, { label: 'О компании' }],
+  eyebrow: 'О компании',
+  h1: 'Александро-Невская Мануфактура',
+  lead: 'Девелоперская и управляющая компания.',
+  leadTail: 'Создаём качественные бизнес-пространства в Санкт-Петербурге.',
+  address: 'Санкт-Петербург, пр. Обуховской Обороны, 70, корпус 2, лит. А',
+  mapLink: 'Открыть в картах',
+  alt: 'Панорама территории Александро-Невской Мануфактуры',
+  caption: 'территория у Невы',
+  introTitle: 'Превращаем исторические промышленные здания в места, где хочется работать',
+  intro: [
+    'Более 20 лет АНМ развивает и управляет территорией бывшей промышленной зоны на проспекте Обуховской Обороны. Наша миссия — создавать комфортную среду для бизнес-сообщества через продуманный редевелопмент.',
+    'Концепция британского бюро Horan Keoghan Ryan сохраняет характер исторических зданий и наполняет их современной инженерией, сервисом и комфортом.',
+  ],
+  toHistory: 'К истории территории',
+  cityEyebrow: 'Локация',
+  cityTitle: 'На карте Санкт-Петербурга',
+  cityText:
+    'Невский район, набережная Невы. Два бизнес-центра, собственный паркинг и вся инфраструктура — на одной закрытой территории.',
+  cityFacts: [
+    { value: '9 мин', label: 'пешком от м. Елизаровская' },
+    { value: '328', label: 'машиномест на территории' },
+    { value: '24/7', label: 'доступ и охрана' },
+  ],
+  historyEyebrow: 'История',
+  historyTitle: 'От текстильной фабрики до делового квартала',
+  historyLead:
+    'Территория работает с 1837 года. Мы сохранили корпуса ткацкой фабрики Паля и дали им новую функцию — не снесли и построили заново, а продолжили. Этот подход определяет и то, как мы управляем зданиями сегодня.',
+  events: [
+    { year: '1837', title: 'Основание фабрики', description: 'На территории нынешнего имущественного комплекса основана ситце-печатная фабрика Паля — одно из крупнейших текстильных производств Санкт-Петербурга.' },
+    { year: '1855', title: 'Строительство главного здания', description: 'Построено здание нынешнего бизнес-лофта «Фидель» (литер А, корп. 3) как часть производственных помещений ткацкой фабрики Паля.' },
+    { year: '1976', title: 'Строительство АБК', description: 'Возведено шестиэтажное административное здание (литер А, корп. 2), которое впоследствии стало бизнес-центром АНМ.' },
+    { year: '2004', title: 'Создание компании', description: 'Основано ЗАО «Александро-Невская мануфактура». Приобретён имущественный комплекс на проспекте Обуховской Обороны для редевелопмента территории.' },
+    { year: '2006', title: 'Начало реконструкции', description: 'Принято решение о сохранении исторического здания 1855 года. Совместно с архитектурным бюро «INTERCOLUMNIUM» разработан проект реконструкции бизнес-лофта.' },
+    { year: '2009', title: 'Открытие бизнес-лофта «Фидель»', description: 'Завершена реконструкция и введён в эксплуатацию бизнес-лофт класса B+. С момента открытия заполняемость поддерживается на уровне 100%.' },
+    { year: '2019', title: 'Новый этап редевелопмента', description: 'Начало работ по редевелопменту территории с целью возведения новых объектов коммерческой недвижимости, реконструкция и модернизация инженерных систем.' },
+    { year: '2023', title: 'Строительство Большого Смоленского моста', description: 'Рядом с территорией началось строительство разводного моста через Неву. Он свяжет Невский район с правым берегом напрямую — это сокращает путь до Малой Охты и КАД и повышает транспортную доступность квартала для сотрудников и клиентов.' },
+  ],
+  detailAlt: 'Кирпичный фасад бизнес-лофта «Фидель»: ряд арочных окон',
+  faqEyebrow: 'Вопросы',
+  faqTitle: 'Офисы у м. Елизаровская: частые вопросы',
+  faq: [
+    {
+      question: 'Сколько идти до офисов от метро Елизаровская?',
+      answer: 'Около 9 минут пешком. Выйдите из метро, поверните направо и идите по пр. Обуховской Обороны в сторону увеличения нумерации домов до входа на территорию у дома 70.',
+    },
+    {
+      question: 'Где находится территория?',
+      answer: 'Санкт-Петербург, Невский район, пр. Обуховской Обороны, 70 — на набережной Невы. Бизнес-лофт Фидель — дом 70, бизнес-центр АНМ — дом 70, корпус 2.',
+    },
+    {
+      question: 'Какие офисы можно арендовать?',
+      answer: 'На одной территории два бизнес-центра: бизнес-лофт Фидель (класс B+, исторический корпус 1855 года с потолками до 4,2 м) и бизнес-центр АНМ (класс B). Доступны кабинеты и помещения открытой планировки разной площади — актуальный список на странице «Аренда».',
+    },
+    {
+      question: 'Есть ли парковка?',
+      answer: 'Да. На территории 328 охраняемых машиномест: 218 у бизнес-лофта Фидель и 110 у бизнес-центра АНМ, а также гостевые места.',
+    },
+    {
+      question: 'Какой минимальный срок аренды и кто арендодатель?',
+      answer: 'Стандартный минимальный срок — 11 месяцев. Аренда напрямую от собственника — управляющей компании «Александро-Невская Мануфактура».',
+    },
+    {
+      question: 'Как договориться о просмотре?',
+      answer: 'Позвоните в коммерческий отдел по телефону +7 (812) 336-55-64 или напишите на arenda@ukanm.ru — покажем свободные офисы в удобное время.',
+    },
+  ],
+};
+
+// `drawing` marks line art on white paper: in the dark theme it is taken
+// down further than a photograph, which would otherwise glare.
+const timelineImages: { src: string; focus?: string; drawing?: boolean }[] = [
+  { src: '/images/photos/history-loom.webp', focus: '50% 64%' },
+  { src: '/images/photos/history-reconstruction.webp' },
+  { src: '/images/photos/history-anm-facade.webp' },
+  { src: '/images/photos/history-lobby.webp' },
+  { src: '/images/photos/history-masterplan.webp' },
+  { src: '/images/photos/history-fidel-facade.webp' },
+  { src: '/images/photos/history-site-plan.webp', drawing: true },
+  { src: '/images/photos/history-bridge-view.webp' },
+];
+
+const mapMarkers = buildings.map((b) => ({
+  lat: b.coordinates.lat,
+  lng: b.coordinates.lng,
+  title: `Бизнес-центр ${b.name}`,
+  address: b.shortAddress,
+}));
+
+const mapHref = 'https://yandex.ru/maps/?pt=30.4295,59.9010&z=16';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'О компании «Александро-Невская Мануфактура»',
+    description: t.description,
+    url: absoluteUrl('/about/'),
+    mainEntity: { '@id': `${absoluteUrl('/')}#organization` },
+    about: { '@id': `${absoluteUrl('/')}#organization` },
+    inLanguage: 'ru-RU',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Place',
+    name: 'Территория Александро-Невской Мануфактуры',
+    description:
+      'Деловой квартал на набережной Невы: два бизнес-центра, 328 машиномест, кафе и столовые, фитнес-студия, круглосуточная охрана. 9 минут пешком от метро «Елизаровская».',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'пр. Обуховской Обороны, 70',
+      addressLocality: 'Санкт-Петербург',
+      addressRegion: 'Санкт-Петербург',
+      postalCode: '192029',
+      addressCountry: 'RU',
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: 59.9010, longitude: 30.4295 },
+    hasMap: mapHref,
+    publicAccess: true,
+    amenityFeature: [
+      { '@type': 'LocationFeatureSpecification', name: 'Паркинг', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Кафе и столовые', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Фитнес-студия', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Круглосуточная охрана', value: true },
+    ],
+    containsPlace: buildings.map((b) => ({
+      '@type': 'Place',
+      name: `Бизнес-центр ${b.name}`,
+      address: { '@type': 'PostalAddress', streetAddress: b.shortAddress, addressLocality: 'Санкт-Петербург', addressCountry: 'RU' },
+      geo: { '@type': 'GeoCoordinates', latitude: b.coordinates.lat, longitude: b.coordinates.lng },
+    })),
+  },
+];
+---
+
+<BaseLayout title={t.title} description={t.description} ogImage="/images/og/anm-corner.jpg" jsonLd={jsonLd}>
+  <PageHeader
+    breadcrumbs={t.crumbs}
+    eyebrow={t.eyebrow}
+    title={t.h1}
+    lead={t.lead}
+    leadTail={t.leadTail}
+    size="xl"
+  >
+    <p class="address">
+      <span class="address__text">{t.address}</span>
+      <a class="link-arrow" href={mapHref} target="_blank" rel="noopener noreferrer">{t.mapLink}</a>
+    </p>
+  </PageHeader>
+
+  <figure class="about-media container figure" data-reveal>
+    <div class="about-media__frame">
+      <Img name="anm-corner" alt={t.alt} sizes="100vw" loading="eager" fetchpriority="high" />
+    </div>
+    <figcaption class="figure__caption">{t.caption}</figcaption>
+  </figure>
+
+  <section class="section about-intro" aria-labelledby="about-intro-title">
+    <div class="container about-intro__grid">
+      <div class="about-intro__main" data-reveal>
+        <h2 id="about-intro-title">{t.introTitle}</h2>
+        <figure class="about-intro__detail" data-reveal style="--reveal-delay: 160ms">
+          <Img src="/images/photos/fidel-facade-band.webp" alt={t.detailAlt} sizes="(min-width: 1024px) 45vw, 100vw" />
+        </figure>
+      </div>
+      <div class="about-intro__text" data-reveal style="--reveal-delay: 100ms">
+        {t.intro.map((p) => <p>{p}</p>)}
+        <a href="#history" class="link-down">
+          {t.toHistory}
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M7 1v11M2.5 7.5 7 12l4.5-4.5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--warm city" id="location" aria-labelledby="city-title">
+    <div class="container">
+      <div class="city__head" data-reveal>
+        <div>
+          <span class="eyebrow">{t.cityEyebrow}</span>
+          <h2 id="city-title">{t.cityTitle}</h2>
+        </div>
+        <p>{t.cityText}</p>
+      </div>
+      <dl class="city__facts" data-reveal style="--reveal-delay: 100ms">
+        {t.cityFacts.map((f) => (
+          <div class="city__fact">
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div class="container city__map">
+      <InteractiveMapIsland markers={mapMarkers} center={{ lat: 59.9010, lng: 30.4295 }} zoom={15} height="520px" />
+    </div>
+    <div style="padding-top: clamp(3rem, 6vw, 5rem)">
+      <LocationContacts variant="routes" />
+    </div>
+  </section>
+
+  <ManagementServices locale="ru" tone="light" />
+
+  <TrustSection locale="ru" />
+
+  <section class="section section--warm history" id="history" aria-labelledby="history-title">
+    <div class="container">
+      <div class="history__head" data-reveal>
+        <div>
+          <span class="eyebrow">{t.historyEyebrow}</span>
+          <h2 id="history-title">{t.historyTitle}</h2>
+        </div>
+        <p class="history__lead">{t.historyLead}</p>
+      </div>
+      <ol class="timeline">
+        {t.events.map((e, i) => (
+          <li class="timeline__item" data-reveal style={`z-index: ${t.events.length - i}`}>
+            <article class="timeline__card">
+              <div class="timeline__media" style={timelineImages[i]?.focus ? `--focus: ${timelineImages[i].focus}` : undefined}>
+                <Img src={timelineImages[i].src} alt={e.title} class={timelineImages[i].drawing ? 'is-drawing' : undefined} sizes="(min-width: 1024px) 38vw, 100vw" />
+              </div>
+              <span class="timeline__year">{e.year}</span>
+              <h3 class="timeline__title">{e.title}</h3>
+              <p class="timeline__desc">{e.description}</p>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <FaqSection items={t.faq} title={t.faqTitle} />
+
+  <ContactCTA />
+
+</BaseLayout>
+
+<style>
+  /* Management services and tenants sit on the same ground here, so the seam
+     between them is one section space, not two stacked ones. */
+  :global(.mgmt--light + .trust) {
+    padding-top: 0;
+  }
+
+  .address {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem 2rem;
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line-strong);
+    font-size: var(--text-small);
+  }
+
+  .address__text {
+    color: var(--color-text-primary);
+  }
+
+  /* .figure resets the margin, which cancels the container's centring. */
+  .about-media {
+    margin-inline: auto;
+  }
+
+  .about-media__frame {
+    aspect-ratio: 21 / 9;
+    overflow: hidden;
+  }
+
+  .about-media__frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Pulled down inside the 21:9 frame so the parking apron stays in shot. */
+    object-position: 50% 70%;
+  }
+
+  .about-intro__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: var(--space-2xl);
+  }
+
+  .about-intro {
+    padding-bottom: clamp(4rem, 8vw, 7rem);
+  }
+
+  .about-intro__main {
+    grid-column: 1 / 7;
+  }
+
+  .about-intro__main h2 {
+    font-size: var(--text-h2);
+    max-width: 22ch;
+  }
+
+  /* a narrow band of the Fidel brickwork, the width of the heading above it */
+  .about-intro__detail {
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    aspect-ratio: 3.2 / 1;
+    overflow: hidden;
+  }
+
+  .about-intro__detail :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-intro__text {
+    grid-column: 8 / 13;
+  }
+
+  .about-intro__text p {
+    margin-bottom: 1.25rem;
+    font-size: var(--text-lead);
+    font-weight: var(--weight-light);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+  }
+
+  /* Same affordance as .link-arrow, but the chevron points at a section on
+     this page rather than at another page. */
+  .link-down {
+    display: inline-flex;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--color-line-strong);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    color: var(--color-ink);
+    transition: border-color var(--transition-base);
+  }
+
+  .link-down svg {
+    transition: transform var(--transition-base);
+  }
+
+  .link-down:hover {
+    border-bottom-color: var(--color-ink);
+  }
+
+  .link-down:hover svg {
+    transform: translateY(3px);
+  }
+
+  .city__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: var(--space-lg);
+    /* the supporting text starts at the top of the heading block, as elsewhere */
+    align-items: start;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .city__head > div {
+    grid-column: 1 / 8;
+  }
+
+  .city__head .eyebrow {
+    margin-bottom: 1rem;
+  }
+
+  .city__head h2 {
+    font-size: var(--text-h2);
+  }
+
+  .city__head p {
+    grid-column: 8 / 13;
+    margin: 0;
+    font-size: var(--text-small);
+    line-height: 1.75;
+    color: var(--color-text-secondary);
+  }
+
+  .city__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--grid-gap);
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .city__fact {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--color-line-strong);
+  }
+
+  .city__fact dd {
+    margin: 0;
+    font-size: clamp(2rem, 3.4vw, 3.25rem);
+    font-weight: var(--weight-thin);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--color-ink);
+  }
+
+  .city__fact dt {
+    font-size: var(--text-caption);
+    color: var(--color-text-muted);
+  }
+
+  /* two dark bands in a row read as one chapter — drop the doubled padding */
+  :global(.trust--dark) + :global(.mgmt) {
+    padding-top: 0;
+  }
+
+  .history__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: var(--space-lg);
+    /* the supporting text drops to its own row, starting where the title ends
+       and on the same line as the right-hand cards below */
+    align-items: start;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .history__head > div {
+    grid-column: 1 / 7;
+  }
+
+  .history__head .eyebrow {
+    margin-bottom: 1rem;
+  }
+
+  .history__head h2 {
+    max-width: 18ch;
+    font-size: var(--text-h2);
+  }
+
+  .history__lead {
+    grid-column: 7 / 13;
+    grid-row: 2;
+    margin: 0;
+    font-size: var(--text-small);
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+  }
+
+  /* On the warm band the hairlines need a touch more contrast */
+  .history .timeline,
+  .history .timeline__item {
+    border-color: var(--color-line-strong);
+  }
+
+  /* ── Timeline ──
+     One card per milestone — photograph and copy together — stepping down the
+     grid in alternating columns, each pulled into the one above so the set
+     reads as a diagonal rather than two parallel stacks. */
+  .timeline {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .timeline__item {
+    position: relative;
+  }
+
+  .timeline__item:nth-child(odd) {
+    grid-column: 1 / 7;
+  }
+
+  .timeline__item:nth-child(even) {
+    grid-column: 7 / 13;
+  }
+
+  /* the descent: the right-hand column rides lower than the left, and the
+     offset is taken back below so the next pair is not pushed down with it */
+  .timeline__item:nth-child(even) {
+    margin-top: clamp(3.5rem, 11vw, 12rem);
+    margin-bottom: calc(-1 * clamp(3.5rem, 11vw, 12rem));
+  }
+
+  /* the last card keeps its height in the flow, otherwise the section's warm
+     ground ends above it */
+  .timeline__item:last-child {
+    margin-bottom: 0;
+  }
+
+  .timeline__card {
+    padding: clamp(1.25rem, 1.6vw, 1.75rem);
+    background: #fff;
+    box-shadow: 0 30px 80px -45px rgba(20, 20, 20, 0.35);
+  }
+
+  .timeline__media {
+    margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+  }
+
+  .timeline__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus, 50% 50%);
+  }
+
+  .timeline__year {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    font-weight: var(--weight-thin);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--color-cta);
+  }
+
+  .timeline__title {
+    margin-bottom: 0.7rem;
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+    font-weight: var(--weight-light);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .timeline__desc {
+    font-size: var(--text-small);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 1023px) {
+    .about-intro__main,
+    .about-intro__text,
+    .city__head > div,
+    .city__head p,
+    .history__head > div,
+    .history__lead {
+      grid-column: 1 / 13;
+    }
+
+    .history__lead {
+      grid-row: auto;
+    }
+
+    .city__facts {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .city__fact {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-block: 0.9rem;
+      border-top: 0;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .city__fact dd {
+      font-size: clamp(1.5rem, 6vw, 2rem);
+    }
+
+    .timeline__item:nth-child(odd),
+    .timeline__item:nth-child(even) {
+      grid-column: 1 / 13;
+    }
+
+    .timeline__item + .timeline__item {
+      margin-top: clamp(2rem, 6vw, 3rem);
+    }
+  }
+</style>

@@ -1,0 +1,567 @@
+---
+import { getNav, contactInfo } from '@data/navigation';
+import { withBase } from '@utils/withBase';
+import { getLocaleFromPath, getLocalePath } from '@utils/locale';
+
+interface Props {
+  currentPath: string;
+  /** Transparent header over a full-bleed hero; turns solid on scroll */
+  overlay?: boolean;
+}
+
+const { currentPath, overlay = false } = Astro.props;
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const normalizedCurrentPath = basePath && currentPath.startsWith(basePath)
+  ? (currentPath.slice(basePath.length) || '/')
+  : currentPath;
+
+const locale = getLocaleFromPath(currentPath);
+const isEn = locale === 'en';
+
+/* «О компании» is one page in Russian now, so it carries no dropdown.
+   English still has the three-page structure. */
+const nav = getNav(locale).map((item) =>
+  !isEn && item.href === '/about/' ? { ...item, children: undefined } : item
+);
+
+const ruPath = isEn ? getLocalePath(currentPath, 'ru') : normalizedCurrentPath;
+const enPath = isEn ? normalizedCurrentPath : getLocalePath(currentPath, 'en');
+
+const matches = (href: string) =>
+  normalizedCurrentPath === href || normalizedCurrentPath.startsWith(href.replace(/\/$/, '') + '/');
+const isActive = (item: { href: string; children?: { href: string }[] }) =>
+  matches(item.href) || !!item.children?.some((c) => matches(c.href));
+---
+
+<header class:list={['header', { 'header--overlay': overlay }]} id="header" data-overlay={overlay ? 'true' : undefined}>
+  <div class="header__inner container-wide">
+    <a href={withBase(isEn ? '/en/' : '/')} class="header__logo" aria-label={isEn ? 'ANM — Home' : 'АНМ — Главная'}>
+      <img
+        src={withBase('/images/logo-icon.svg')}
+        alt=""
+        width="44"
+        height="44"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </a>
+
+    <nav class="header__nav" aria-label={isEn ? 'Main navigation' : 'Основная навигация'}>
+      <ul class="header__nav-list">
+        {nav.map((item) => (
+          <li class:list={['header__nav-item', { 'header__nav-item--has-dropdown': item.children?.length }]}>
+            <a
+              href={withBase(item.href)}
+              class:list={['header__nav-link', { 'header__nav-link--active': isActive(item) }]}
+              aria-current={normalizedCurrentPath === item.href ? 'page' : undefined}
+            >
+              {item.label}
+              {item.children?.length && (
+                <svg class="header__nav-arrow" width="9" height="5" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+                  <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>
+                </svg>
+              )}
+            </a>
+            {item.children?.length && (
+              <div class="header__dropdown">
+                <ul class="header__dropdown-list">
+                  {item.children.map((child) => (
+                    <li>
+                      <a
+                        href={withBase(child.href)}
+                        class:list={['header__dropdown-link', { 'header__dropdown-link--active': normalizedCurrentPath === child.href }]}
+                      >
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header__right">
+      <a href={contactInfo.phoneHref} class="header__phone">{contactInfo.phone}</a>
+
+      <div class="header__lang" aria-label={isEn ? 'Language' : 'Язык'}>
+        <a href={withBase(ruPath)} hreflang="ru" lang="ru" class:list={['header__lang-link', { 'header__lang-link--active': !isEn }]}>RU</a>
+        <a href={withBase(enPath)} hreflang="en" lang="en" class:list={['header__lang-link', { 'header__lang-link--active': isEn }]}>EN</a>
+      </div>
+
+      <button
+        type="button"
+        class="header__theme"
+        id="theme-toggle"
+        aria-label={isEn ? 'Switch between light and dark' : 'Переключить светлую и тёмную тему'}
+        aria-pressed="false"
+      ><svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg><svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.1"/><path d="M8 1v1.6M8 13.4V15M15 8h-1.6M2.6 8H1M12.9 3.1l-1.1 1.1M4.2 11.8l-1.1 1.1M12.9 12.9l-1.1-1.1M4.2 4.2 3.1 3.1"/></svg></button>
+
+      <button class="header__burger" aria-label={isEn ? 'Open menu' : 'Открыть меню'} aria-expanded="false" aria-controls="mobile-menu" id="burger-btn">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="header__mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="header__mobile-inner container">
+      <nav aria-label={isEn ? 'Mobile navigation' : 'Мобильная навигация'}>
+        <ul class="header__mobile-list">
+          {nav.map((item, i) => (
+            <li class="header__mobile-item" style={`--i:${i}`}>
+              <a href={withBase(item.href)} class="header__mobile-link">{item.label}</a>
+              {item.children?.length && (
+                <ul class="header__mobile-sublist">
+                  {item.children.map((child) => (
+                    <li><a href={withBase(child.href)} class="header__mobile-sublink">{child.label}</a></li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="header__mobile-footer">
+        <a href={contactInfo.phoneHref} class="header__mobile-phone">{contactInfo.phone}</a>
+        <a href={contactInfo.emailHref} class="header__mobile-email">{contactInfo.email}</a>
+        <div class="header__mobile-lang">
+          <a href={withBase(ruPath)} class:list={['header__mobile-lang-link', { 'is-active': !isEn }]}>Русский</a>
+          <a href={withBase(enPath)} class:list={['header__mobile-lang-link', { 'is-active': isEn }]}>English</a>
+        </div>
+        <button type="button" class="header__mobile-theme" data-theme-toggle><svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg><svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.1"/><path d="M8 1v1.6M8 13.4V15M15 8h-1.6M2.6 8H1M12.9 3.1l-1.1 1.1M4.2 11.8l-1.1 1.1M12.9 12.9l-1.1-1.1M4.2 4.2 3.1 3.1"/></svg><span class="header__mobile-theme-dark">{isEn ? 'Dark theme' : 'Тёмная тема'}</span><span class="header__mobile-theme-light">{isEn ? 'Light theme' : 'Светлая тема'}</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    --header-fg: var(--color-ink);
+    --header-fg-muted: var(--color-text-secondary);
+    --header-bg: rgba(255, 255, 255, 0.94);
+    --header-line: var(--color-line);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    color: var(--header-fg);
+    background-color: var(--header-bg);
+    border-bottom: 1px solid var(--header-line);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+    transition: transform 500ms var(--ease-out), background-color var(--transition-base),
+      color var(--transition-base), border-color var(--transition-base);
+  }
+
+  /* Transparent state over the home hero */
+  .header--overlay {
+    margin-bottom: calc(var(--header-height) * -1);
+  }
+
+  .header--overlay:not(.header--solid) {
+    --header-fg: #fff;
+    --header-fg-muted: rgba(255, 255, 255, 0.72);
+    --header-bg: transparent;
+    --header-line: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .header--hidden {
+    transform: translateY(-100%);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    height: var(--header-height);
+    gap: clamp(2rem, 4vw, 4.5rem);
+  }
+
+  .header__logo {
+    flex-shrink: 0;
+  }
+
+  .header__logo img {
+    width: auto;
+    height: 2.5rem;
+  }
+
+  /* ── Desktop nav ── */
+  .header__nav {
+    flex: 1;
+  }
+
+  .header__nav-list {
+    display: flex;
+    gap: clamp(1.5rem, 2.6vw, 2.75rem);
+  }
+
+  .header__nav-item {
+    position: relative;
+  }
+
+  .header__nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding-block: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: var(--weight-regular);
+    letter-spacing: 0.005em;
+    color: var(--header-fg);
+  }
+
+  .header__nav-link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--transition-base);
+  }
+
+  .header__nav-link:hover {
+    color: var(--header-fg);
+  }
+
+  .header__nav-link:hover::before,
+  .header__nav-link--active::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .header__nav-arrow {
+    opacity: 0.6;
+    transition: transform var(--transition-base);
+  }
+
+  .header__nav-item--has-dropdown:hover .header__nav-arrow,
+  .header__nav-item--has-dropdown:focus-within .header__nav-arrow {
+    transform: rotate(180deg);
+  }
+
+  /* ── Dropdown ── */
+  .header__dropdown {
+    position: absolute;
+    top: 100%;
+    left: -1.5rem;
+    padding-top: 1.1rem;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity var(--transition-base), transform var(--transition-base), visibility 0s linear 320ms;
+    z-index: var(--z-dropdown);
+  }
+
+  .header__nav-item--has-dropdown:hover .header__dropdown,
+  .header__nav-item--has-dropdown:focus-within .header__dropdown {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .header__dropdown-list {
+    min-width: 16rem;
+    padding: 0.75rem 0;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-md);
+  }
+
+  .header__dropdown-link {
+    display: block;
+    padding: 0.7rem 1.5rem;
+    font-size: var(--text-small);
+    color: var(--color-ink);
+    white-space: nowrap;
+    transition: color var(--transition-fast), padding var(--transition-base);
+  }
+
+  .header__dropdown-link:hover,
+  .header__dropdown-link--active {
+    color: var(--color-cta);
+    padding-left: 1.85rem;
+  }
+
+  /* ── Right cluster ── */
+  .header__right {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 2vw, 2rem);
+    margin-left: auto;
+  }
+
+  .header__phone {
+    font-size: 0.9375rem;
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.01em;
+    color: var(--header-fg);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .header__phone:hover {
+    color: var(--header-fg);
+    opacity: 0.7;
+  }
+
+  .header__lang {
+    display: flex;
+    gap: 0.75rem;
+    font-size: var(--text-micro);
+    letter-spacing: 0.08em;
+  }
+
+  .header__lang-link {
+    color: var(--header-fg-muted);
+    font-weight: var(--weight-medium);
+  }
+
+  .header__lang-link:hover,
+  .header__lang-link--active {
+    color: var(--header-fg);
+  }
+
+  .header__lang-link--active {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+  }
+
+  /* ── Burger ── */
+  .header__burger {
+    display: none;
+    position: relative;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.5rem;
+  }
+
+  .header__burger span {
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    height: 1.5px;
+    background-color: var(--header-fg);
+    transition: transform var(--transition-base), top var(--transition-base), background-color var(--transition-base);
+  }
+
+  .header__burger span:nth-child(1) { top: 1.05rem; }
+  .header__burger span:nth-child(2) { top: 1.6rem; }
+
+  .header--menu-open .header__burger span { background-color: #fff; }
+  .header--menu-open .header__burger span:nth-child(1) { top: 1.35rem; transform: rotate(45deg); }
+  .header--menu-open .header__burger span:nth-child(2) { top: 1.35rem; transform: rotate(-45deg); }
+
+  /* ── Mobile menu (full-screen, dark) ── */
+  .header__mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-surface-dark);
+    color: #fff;
+    padding-top: var(--header-height);
+    overflow-y: auto;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 400ms var(--ease-out), visibility 0s linear 400ms;
+  }
+
+  .header__mobile-menu[aria-hidden="false"] {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+
+  .header--menu-open {
+    --header-fg: #fff;
+    --header-fg-muted: rgba(255,255,255,0.6);
+    --header-bg: transparent;
+    --header-line: transparent;
+    /* backdrop-filter would make the fixed menu relative to the header */
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .header__mobile-inner {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100% - 1px);
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+
+  .header__mobile-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header__mobile-item {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 500ms var(--ease-out), transform 600ms var(--ease-out);
+    transition-delay: calc(var(--i) * 60ms + 80ms);
+  }
+
+  .header__mobile-menu[aria-hidden="false"] .header__mobile-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  .header__mobile-link {
+    display: block;
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+    font-weight: var(--weight-light);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: #fff;
+  }
+
+  .header__mobile-link:hover { color: #fff; opacity: 0.7; }
+
+  .header__mobile-sublist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .header__mobile-sublink {
+    font-size: var(--text-small);
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .header__mobile-sublink:hover { color: #fff; }
+
+  .header__mobile-footer {
+    margin-top: auto;
+    padding-top: var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .header__mobile-phone {
+    font-size: 1.5rem;
+    font-weight: var(--weight-light);
+    color: #fff;
+  }
+
+  .header__mobile-email {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: var(--text-small);
+  }
+
+  .header__mobile-lang {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: var(--space-lg);
+  }
+
+  .header__mobile-lang-link {
+    font-size: var(--text-small);
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .header__mobile-lang-link.is-active {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  @media (max-width: 1100px) {
+    .header__nav,
+    .header__lang {
+      display: none;
+    }
+
+    .header__burger {
+      display: block;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .header__phone {
+      display: none;
+    }
+
+    .header__logo img {
+      height: 2.25rem;
+    }
+  }
+</style>
+
+<script>
+  const header = document.getElementById('header');
+  const burger = document.getElementById('burger-btn');
+  const menu = document.getElementById('mobile-menu');
+  const isOverlay = header?.dataset.overlay === 'true';
+
+  const setMenu = (open: boolean) => {
+    menu?.setAttribute('aria-hidden', open ? 'false' : 'true');
+    burger?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    header?.classList.toggle('header--menu-open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  };
+
+  burger?.addEventListener('click', () => setMenu(menu?.getAttribute('aria-hidden') !== 'false'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu?.getAttribute('aria-hidden') === 'false') setMenu(false);
+  });
+
+  // Solid-on-scroll (overlay pages) + hide on scroll down / reveal on scroll up
+  let lastY = window.scrollY;
+  let ticking = false;
+  const update = () => {
+    const y = window.scrollY;
+    if (isOverlay) header?.classList.toggle('header--solid', y > 24);
+    const menuOpen = menu?.getAttribute('aria-hidden') === 'false';
+    const goingDown = y > lastY;
+    header?.classList.toggle('header--hidden', !menuOpen && goingDown && y > 480);
+    lastY = y;
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
+  update();
+
+  // Keep the header solid while a dropdown is open over the hero
+  if (isOverlay && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    header?.addEventListener('mouseenter', () => header.classList.add('header--solid'));
+    header?.addEventListener('mouseleave', () => { if (window.scrollY <= 24) header.classList.remove('header--solid'); });
+  }
+
+  // ── Light / dark theme ──
+  // The attribute is already set by the inline bootstrap in BaseLayout;
+  // this only flips it and records the choice.
+  {
+    const root = document.documentElement;
+    const buttons = document.querySelectorAll('#theme-toggle, [data-theme-toggle]');
+    const sync = () => {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(dark)));
+    };
+    sync();
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const dark = root.getAttribute('data-theme') === 'dark';
+        if (dark) root.removeAttribute('data-theme');
+        else root.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('anm-theme', dark ? 'light' : 'dark'); } catch (e) { /* storage blocked */ }
+        sync();
+      })
+    );
+  }
+</script>

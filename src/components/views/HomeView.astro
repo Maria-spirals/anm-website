@@ -1,0 +1,131 @@
+---
+/**
+ * Home page (RU + EN share this view — pages/index.astro and pages/en/index.astro).
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import HomeHero from '@components/home/HomeHero.astro';
+import BuildingShowcase from '@components/home/BuildingShowcase.astro';
+import AmenitiesIndex from '@components/home/AmenitiesIndex.astro';
+import CompanyTeaser from '@components/home/CompanyTeaser.astro';
+import LocationContacts from '@components/LocationContacts.astro';
+import TrustSection from '@components/sections/TrustSection.astro';
+import ContactCTA from '@components/ContactCTA.astro';
+import { getShowcase } from '@data/showcase';
+import { buildings } from '@data/buildings';
+import { withBase } from '@utils/withBase';
+import { absoluteUrl } from '@utils/seo';
+import type { Locale } from '@utils/locale';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const prefix = isEn ? '/en' : '';
+const showcase = getShowcase(locale);
+
+const t = isEn
+  ? {
+      title: 'Office Rental near Elizarovskaya Metro, St. Petersburg — Business Centers on the Neva | ANM',
+      description: 'Office rental near Elizarovskaya metro in St. Petersburg: Business Loft Fidel (class B+) and Business Center ANM on the Neva, a 9-minute walk, 328 parking spaces, 24/7 access. Direct lease from the owner.',
+      disclosure: 'Information disclosure',
+      disclosureText: 'Information subject to disclosure in accordance with the legislation of the Russian Federation.',
+      disclosureLink: 'Full information',
+    }
+  : {
+      title: 'Аренда офисов у м. Елизаровская — бизнес-центры на Неве в Санкт-Петербурге | АНМ',
+      description: 'Аренда офисов у метро Елизаровская: бизнес-лофт Фидель (класс B+) и бизнес-центр АНМ на набережной Невы, 9 минут пешком, 328 машиномест, доступ 24/7. Прямая аренда от собственника.',
+      disclosure: 'Раскрытие информации',
+      disclosureText: 'Информация, подлежащая раскрытию в соответствии с законодательством Российской Федерации.',
+      disclosureLink: 'Полная информация',
+    };
+
+// Structured data: the two buildings as places offering office space
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: isEn ? 'ANM business centers' : 'Бизнес-центры АНМ',
+  itemListElement: buildings.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Place',
+      name: showcase.find((s) => s.slug === b.slug)?.title ?? b.name,
+      url: absoluteUrl(`${prefix}/buildings/${b.slug}/`),
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: b.address,
+        addressLocality: isEn ? 'Saint Petersburg' : 'Санкт-Петербург',
+        addressCountry: 'RU',
+      },
+      geo: { '@type': 'GeoCoordinates', latitude: b.coordinates.lat, longitude: b.coordinates.lng },
+    },
+  })),
+};
+---
+
+<BaseLayout title={t.title} description={t.description} jsonLd={jsonLd} headerOverlay>
+  <HomeHero locale={locale} />
+
+  <div id="buildings" class="buildings-anchor">
+    {showcase.map((b, i) => (
+      <BuildingShowcase locale={locale} building={b} first={i === 0} />
+    ))}
+  </div>
+
+  <div class="spacer" aria-hidden="true"></div>
+
+  <AmenitiesIndex locale={locale} />
+
+  <LocationContacts />
+
+  <TrustSection locale={locale} />
+
+  <CompanyTeaser locale={locale} />
+
+  <section class="disclosure" id="disclosure">
+    <div class="container">
+      <details class="disclosure__details">
+        <summary class="disclosure__summary">{t.disclosure}</summary>
+        <p class="disclosure__content">
+          {t.disclosureText} <a href={withBase(`${prefix}/legal/`)}>{t.disclosureLink}</a>
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  /* The sticky-header offset comes from html's scroll-padding-top. The wrapper
+     starts at the first showcase's top padding, so cancel that padding here too
+     and #buildings lands on the heading like #fidel and #anm do. */
+  .buildings-anchor {
+    scroll-margin-top: calc(-1 * var(--section-space));
+  }
+
+  .spacer {
+    height: var(--section-space);
+  }
+
+  .disclosure {
+    padding-block: var(--space-lg);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .disclosure__summary {
+    cursor: pointer;
+    font-size: var(--text-caption);
+    color: var(--color-text-muted);
+    list-style-position: inside;
+  }
+
+  .disclosure__content {
+    margin: var(--space-md) 0 0;
+    font-size: var(--text-caption);
+    color: var(--color-text-secondary);
+  }
+
+</style>

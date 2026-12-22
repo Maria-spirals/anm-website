@@ -1,0 +1,504 @@
+@import './variables.css';
+@import './typography.css';
+@import './theme-dark.css';
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-surface-white);
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cta);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Layout ── */
+.container {
+  width: 100%;
+  max-width: calc(var(--max-width) + var(--container-padding) * 2);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.container-wide {
+  width: 100%;
+  max-width: calc(var(--max-width-wide) + var(--container-padding) * 2);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+/* Anchor targets carry their own top padding, so a plain jump lands on the
+   empty space above the heading. html's scroll-padding-top handles the sticky
+   header; these cancel the section's padding so the heading lands under it. */
+.section[id] {
+  scroll-margin-top: calc(-1 * var(--section-space));
+}
+
+.section--tight {
+  padding-block: var(--section-space-sm);
+}
+
+.section--tight[id] {
+  scroll-margin-top: calc(-1 * var(--section-space-sm));
+}
+
+.section--cream,
+.section--warm {
+  background-color: var(--color-surface-warm);
+}
+
+.section--dark {
+  background-color: var(--color-surface-dark);
+  color: var(--color-text-inverse);
+}
+
+.section--dark h1,
+.section--dark h2,
+.section--dark h3,
+.section--dark h4 {
+  color: var(--color-text-inverse);
+}
+
+.section--dark a {
+  color: var(--color-text-inverse);
+}
+
+.section--yellow {
+  background-color: var(--color-accent-yellow);
+}
+
+.grid {
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 1023px) {
+  .grid--3, .grid--4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .grid--2, .grid--3, .grid--4 { grid-template-columns: 1fr; }
+}
+
+/* Hairline rule */
+.rule {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+/* ── Buttons ──
+   Rectangular, label left / chevron right — the brand layout's CTA. */
+.btn {
+  --btn-h: var(--btn-height, 3.5rem);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  min-height: var(--btn-h);
+  padding: 0 1.5rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  border-radius: 0;
+  border: 1px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition-base), color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+/* Chevron — drawn in CSS so every .btn gets it without extra markup */
+.btn--primary::after,
+.btn--outline::after,
+.btn--dark::after,
+.btn--light::after,
+.btn--chevron::after {
+  content: '';
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--transition-base);
+}
+
+.btn:hover::after {
+  transform: translateX(4px) rotate(45deg);
+}
+
+.btn--wide {
+  min-width: min(20rem, 100%);
+}
+
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+.btn--primary {
+  background-color: var(--color-cta);
+  color: var(--color-text-inverse);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-cta-hover);
+  color: var(--color-text-inverse);
+}
+
+.btn--outline {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+  background: transparent;
+}
+
+.btn--outline:hover {
+  background-color: var(--color-ink);
+  color: var(--color-text-inverse);
+}
+
+.btn--dark {
+  background-color: var(--color-ink);
+  color: var(--color-text-inverse);
+}
+
+.btn--dark:hover {
+  background-color: #000;
+  color: var(--color-text-inverse);
+}
+
+/* For dark / photo backgrounds */
+.btn--light {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: var(--color-text-inverse);
+  background: transparent;
+}
+
+.btn--light:hover {
+  background-color: #fff;
+  border-color: #fff;
+  color: var(--color-ink);
+}
+
+/* Text link with a quiet hairline and chevron */
+.btn--link,
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0 0.35rem;
+  min-height: 0;
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+  color: var(--color-ink);
+  background:
+    linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat,
+    linear-gradient(var(--color-line-strong), var(--color-line-strong)) left bottom / 100% 1px no-repeat;
+  border: 0;
+  transition: background-size var(--transition-base), color var(--transition-fast);
+}
+
+.btn--link::after,
+.link-arrow::after {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--transition-base);
+}
+
+.btn--link:hover,
+.link-arrow:hover {
+  color: var(--color-ink);
+  background-size: 100% 1px, 100% 1px;
+}
+
+.btn--link:hover::after,
+.link-arrow:hover::after {
+  transform: translateX(3px) rotate(45deg);
+}
+
+.section--dark .btn--link,
+.section--dark .link-arrow,
+.link-arrow--light {
+  color: #fff;
+  background:
+    linear-gradient(#fff, #fff) left bottom / 0 1px no-repeat,
+    linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)) left bottom / 100% 1px no-repeat;
+}
+
+.section--dark .btn--link:hover,
+.section--dark .link-arrow:hover,
+.link-arrow--light:hover {
+  color: #fff;
+  background-size: 100% 1px, 100% 1px;
+}
+
+/* ── Badge ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.6rem;
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.04em;
+  border-radius: 0;
+}
+
+.badge--class {
+  background-color: var(--color-cta);
+  color: var(--color-text-inverse);
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: var(--weight-light);
+  letter-spacing: -0.02em;
+  padding: 0.9rem 1.2rem;
+  line-height: 1;
+}
+
+/* ── Key / value spec (label above value) ── */
+.spec {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.spec__label {
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+  letter-spacing: 0.01em;
+}
+
+.spec__value {
+  font-size: 1.0625rem;
+  font-weight: var(--weight-regular);
+  color: var(--color-text-primary);
+  line-height: 1.35;
+}
+
+/* ── Figures with the small editorial caption ── */
+.figure {
+  position: relative;
+  margin: 0;
+}
+
+.figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.figure__caption {
+  margin-top: 0.6rem;
+  font-size: var(--text-micro);
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+}
+
+/* Subtle zoom on hover for linked imagery */
+.zoom {
+  overflow: hidden;
+}
+
+.zoom img {
+  transition: transform 1.2s var(--ease-out);
+}
+
+.zoom:hover img {
+  transform: scale(1.035);
+}
+
+/* ── Scroll reveal ──
+   Elements with [data-reveal] fade up once when they enter the viewport.
+   Without JS (or with reduced motion) everything is simply visible. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.9s var(--ease-out), transform 1.1s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Visually hidden ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: var(--text-small);
+}
+
+.skip-link:focus {
+  top: 1rem;
+  color: #fff;
+}
+
+.section--flush {
+  padding-top: 0;
+}
+
+/* ─── Copy-the-address button (mail actions) ─── */
+.copy-mail {
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: var(--text-caption);
+  letter-spacing: 0.01em;
+  color: var(--color-text-muted);
+  text-align: center;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.copy-mail::before {
+  content: '';
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.5rem;
+  border: 1px solid currentColor;
+  box-shadow: 2px -2px 0 -1px currentColor;
+  vertical-align: -0.05em;
+}
+
+.copy-mail:hover {
+  color: var(--color-ink);
+}
+
+.copy-mail.is-copied {
+  color: var(--color-cta);
+}
+
+.copy-mail.is-copied::before {
+  border-color: transparent;
+  box-shadow: none;
+  width: 0.4rem;
+  height: 0.7rem;
+  margin-right: 0.7rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(40deg);
+}
+
+.copy-mail--light,
+.copy-mail--light:hover {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.copy-mail--light:hover {
+  color: #fff;
+}
+
+.copy-mail--light.is-copied {
+  color: #fff;
+}
+
+/* ── Territory map: building labels ──
+   Drawn by the map island; the ones that carry an href link to that
+   building's page, so they take pointer events and a hover state. */
+.map-label {
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  color: #3F4F55;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  text-decoration: none;
+}
+
+.map-label--link {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.map-label--link:hover,
+.map-label--link:focus-visible {
+  background: #fff;
+  color: var(--color-cta);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.26);
+}

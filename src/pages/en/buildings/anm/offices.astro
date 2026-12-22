@@ -1,0 +1,51 @@
+---
+import BuildingLayout from '@layouts/BuildingLayout.astro';
+import OfficesPageHeader from '@components/OfficesPageHeader.astro';
+import OfficeFilterIsland from '@components/OfficeFilterIsland.astro';
+import ContactCTA from '@components/ContactCTA.astro';
+import { getBuildingBySlug } from '@data/buildings';
+import { officeOffersJsonLd } from '@utils/officeOffers';
+import officesData from '../../../../../public/data/offices.json';
+import { getBuildingEnBySlug } from '@data/buildings-en';
+
+const building = getBuildingBySlug('anm')!;
+const en = getBuildingEnBySlug('anm')!;
+
+const title = `Office Rental in ${en.name} Business Center near Elizarovskaya Metro | ANM`;
+const free = (officesData as any[]).filter((o) => o.available && o.buildingSlug === 'anm');
+const description = free.length
+  ? `Available offices in ANM Business Center near Elizarovskaya metro: ${free.map((o) => `${o.area} m²`).join(', ')}, class B, private-office layouts. Direct lease from the owner, 9 minutes on foot from the metro.`
+  : 'Offices in ANM Business Center near Elizarovskaya metro, St. Petersburg: class B, private office and open space layouts, parking, café. Direct lease from the owner.';
+
+const jsonLd = officeOffersJsonLd(officesData as any, { locale: 'en', slug: 'anm' });
+---
+
+<BuildingLayout
+  title={title}
+  description={description}
+  buildingName={en.name}
+  buildingSlug={building.slug}
+  jsonLd={jsonLd}
+>
+  <OfficesPageHeader slug="anm" locale="en" />
+
+  <section class="offices-section">
+    <div class="container">
+
+      <OfficeFilterIsland buildingSlug="anm" />
+    </div>
+  </section>
+
+  <ContactCTA />
+</BuildingLayout>
+
+<style>
+  .offices-section {
+    padding-bottom: var(--section-space);
+  }
+
+  .offices-section__title {
+    font-size: var(--text-h1);
+    margin-bottom: var(--space-2xl);
+  }
+</style>

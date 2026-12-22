@@ -1,0 +1,322 @@
+{
+  "fidel-exterior": {
+    "w": 2000,
+    "h": 1337,
+    "smW": 1000
+  },
+  "fidel-facade": {
+    "w": 2000,
+    "h": 1334,
+    "smW": 1000
+  },
+  "fidel-exterior-2": {
+    "w": 2000,
+    "h": 1334,
+    "smW": 1000
+  },
+  "fidel-lobby": {
+    "w": 2000,
+    "h": 2258,
+    "smW": 1000
+  },
+  "fidel-staircase": {
+    "w": 2000,
+    "h": 1333,
+    "smW": 1000
+  },
+  "fidel-lounge": {
+    "w": 2000,
+    "h": 1500,
+    "smW": 1000
+  },
+  "fidel-kitchen": {
+    "w": 1475,
+    "h": 1286,
+    "smW": 1000
+  },
+  "fidel-canteen-2": {
+    "w": 2000,
+    "h": 1342,
+    "smW": 1000
+  },
+  "fidel-kitchen-2": {
+    "w": 2000,
+    "h": 1500,
+    "smW": 1000
+  },
+  "fidel-openspace": {
+    "w": 2000,
+    "h": 1500,
+    "smW": 1000
+  },
+  "fidel-openspace-2": {
+    "w": 2000,
+    "h": 1500,
+    "smW": 1000
+  },
+  "fidel-terrace": {
+    "w": 2000,
+    "h": 1500,
+    "smW": 1000
+  },
+  "fidel-meeting": {
+    "w": 2000,
+    "h": 1500,
+    "smW": 1000
+  },
+  "fidel-meeting-2": {
+    "w": 2000,
+    "h": 1500,
+    "smW": 1000
+  },
+  "fidel-slide": {
+    "w": 2000,
+    "h": 1500,
+    "smW": 1000
+  },
+  "fidel-window": {
+    "w": 2000,
+    "h": 1500,
+    "smW": 1000
+  },
+  "fidel-orange": {
+    "w": 2000,
+    "h": 1500,
+    "smW": 1000
+  },
+  "fidel-team": {
+    "w": 2000,
+    "h": 1334,
+    "smW": 1000
+  },
+  "fidel-team-2": {
+    "w": 2000,
+    "h": 1334,
+    "smW": 1000
+  },
+  "fidel-fitness": {
+    "w": 1280,
+    "h": 853,
+    "smW": 1000
+  },
+  "anm-panorama": {
+    "w": 2000,
+    "h": 768,
+    "smW": 1000
+  },
+  "anm-facade-autumn": {
+    "w": 2000,
+    "h": 1493,
+    "smW": 1000
+  },
+  "anm-main-view": {
+    "w": 2000,
+    "h": 1493,
+    "smW": 1000
+  },
+  "anm-exterior": {
+    "w": 2000,
+    "h": 2360,
+    "smW": 1000
+  },
+  "anm-reception": {
+    "w": 2000,
+    "h": 1333,
+    "smW": 1000
+  },
+  "anm-cafe-counter": {
+    "w": 2000,
+    "h": 2500,
+    "smW": 1000
+  },
+  "anm-cafe": {
+    "w": 2000,
+    "h": 1493,
+    "smW": 1000
+  },
+  "anm-coworking": {
+    "w": 2000,
+    "h": 1065,
+    "smW": 1000
+  },
+  "anm-conference": {
+    "w": 2000,
+    "h": 1620,
+    "smW": 1000
+  },
+  "anm-lift": {
+    "w": 1400,
+    "h": 1030,
+    "smW": 1000
+  },
+  "anm-arch": {
+    "w": 1200,
+    "h": 800,
+    "smW": 1000
+  },
+  "anm-corridor": {
+    "w": 1500,
+    "h": 2000,
+    "smW": 1000
+  },
+  "anm-lobby": {
+    "w": 2000,
+    "h": 1281,
+    "smW": 1000
+  },
+  "anm-courtyard": {
+    "w": 2000,
+    "h": 1259,
+    "smW": 1000
+  },
+  "anm-office": {
+    "w": 2000,
+    "h": 1333,
+    "smW": 1000
+  },
+  "anm-dining": {
+    "w": 1811,
+    "h": 1208,
+    "smW": 1000
+  },
+  "territory-parking": {
+    "w": 1543,
+    "h": 1929,
+    "smW": 1000
+  },
+  "territory-neva": {
+    "w": 2000,
+    "h": 1238,
+    "smW": 1000
+  },
+  "territory-aerial-morning": {
+    "w": 2000,
+    "h": 1500,
+    "smW": 1000
+  },
+  "fidel-loft-interior": {
+    "w": 2000,
+    "h": 1500,
+    "smW": 1000
+  },
+  "boiler-house": {
+    "w": 1200,
+    "h": 800,
+    "smW": 1000
+  },
+  "fidel-reception": {
+    "w": 1280,
+    "h": 853,
+    "smW": 1000
+  },
+  "fidel-garden": {
+    "w": 1200,
+    "h": 800,
+    "smW": 1000
+  },
+  "neva-embankment": {
+    "w": 1565,
+    "h": 1040,
+    "smW": 1000
+  },
+  "anm-boardroom": {
+    "w": 2000,
+    "h": 1493,
+    "smW": 1000
+  },
+  "anm-reception-desk": {
+    "w": 1400,
+    "h": 933,
+    "smW": 1000
+  },
+  "anm-green-yard": {
+    "w": 2000,
+    "h": 1259,
+    "smW": 1000
+  },
+  "fidel-office-brick": {
+    "w": 2000,
+    "h": 1333,
+    "smW": 1000
+  },
+  "fidel-corridor": {
+    "w": 2000,
+    "h": 1500,
+    "smW": 1000
+  },
+  "history-loom": {
+    "w": 2000,
+    "h": 2000,
+    "smW": 1000
+  },
+  "history-reconstruction": {
+    "w": 2000,
+    "h": 1116,
+    "smW": 1000
+  },
+  "history-anm-facade": {
+    "w": 1200,
+    "h": 896,
+    "smW": 1000
+  },
+  "history-lobby": {
+    "w": 1920,
+    "h": 1280,
+    "smW": 1000
+  },
+  "history-masterplan": {
+    "w": 2000,
+    "h": 1116,
+    "smW": 1000
+  },
+  "history-fidel-facade": {
+    "w": 1417,
+    "h": 945,
+    "smW": 1000
+  },
+  "cafe-interior": {
+    "w": 2000,
+    "h": 2500,
+    "smW": 1000
+  },
+  "fidel-brickwork": {
+    "w": 2000,
+    "h": 1334,
+    "smW": 1000
+  },
+  "anm-meeting-room": {
+    "w": 1971,
+    "h": 1478,
+    "smW": 1000
+  },
+  "anm-cafe-display": {
+    "w": 1434,
+    "h": 1792,
+    "smW": 1000
+  },
+  "history-bridge-view": {
+    "w": 1159,
+    "h": 772,
+    "smW": 1000
+  },
+  "fidel-facade-band": {
+    "w": 2000,
+    "h": 625,
+    "smW": 1000
+  },
+  "history-site-plan": {
+    "w": 859,
+    "h": 761,
+    "smW": 859
+  },
+  "territory-aerial-river": {
+    "w": 2000,
+    "h": 1500,
+    "smW": 1000
+  },
+  "anm-corner": {
+    "w": 2000,
+    "h": 1343,
+    "smW": 1000
+  }
+}

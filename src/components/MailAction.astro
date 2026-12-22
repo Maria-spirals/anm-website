@@ -1,0 +1,79 @@
+---
+/**
+ * Two actions side by side: open a pre-written letter in the visitor's mail
+ * app, or copy the address for people who write from webmail.
+ * No form, so nothing is collected on our side.
+ */
+interface Props {
+  email?: string;
+  subject?: string;
+  body?: string;
+  label: string;
+  /** Button style for the mail link */
+  variant?: 'primary' | 'light' | 'outline';
+  tone?: 'dark' | 'light';
+  block?: boolean;
+  copyLabel?: string;
+  copiedLabel?: string;
+}
+
+const {
+  email = 'arenda@ukanm.ru',
+  subject,
+  body,
+  label,
+  variant = 'primary',
+  tone = 'dark',
+  block = true,
+  copyLabel,
+  copiedLabel,
+} = Astro.props;
+
+const params = [
+  subject ? `subject=${encodeURIComponent(subject)}` : '',
+  body ? `body=${encodeURIComponent(body)}` : '',
+].filter(Boolean).join('&');
+
+const href = `mailto:${email}${params ? `?${params}` : ''}`;
+---
+
+<div class="mail-action">
+  <a href={href} class:list={['btn', `btn--${variant}`, { 'btn--block': block }]}>{label}</a>
+  <button
+    type="button"
+    class:list={['copy-mail', { 'copy-mail--light': tone === 'light' }]}
+    data-copy={email}
+    data-label={copyLabel ?? `Скопировать ${email}`}
+    data-copied={copiedLabel ?? 'Адрес скопирован'}
+    aria-live="polite"
+  >{copyLabel ?? `Скопировать ${email}`}</button>
+</div>
+
+<style>
+  .mail-action {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy-mail[data-copy]').forEach((btn) => {
+    if (btn.dataset.bound) return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+      } catch {
+        return;
+      }
+      btn.textContent = btn.dataset.copied ?? '';
+      btn.classList.add('is-copied');
+      window.setTimeout(() => {
+        btn.textContent = btn.dataset.label ?? '';
+        btn.classList.remove('is-copied');
+      }, 2000);
+    });
+  });
+</script>

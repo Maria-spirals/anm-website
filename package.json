@@ -1,0 +1,28 @@
+{
+  "name": "anm-website",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check:media": "node scripts/check-media.mjs",
+    "add-photo": "node scripts/add-photo.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.4.2",
+    "@astrojs/sitemap": "^3.7.0",
+    "astro": "^5.17.1",
+    "pnpm": "^9.15.9",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "yet-another-react-lightbox": "^3.29.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "esbuild": "^0.25.12",
+    "sharp": "^0.34.5"
+  }
+}

@@ -1,0 +1,64 @@
+---
+import BuildingLayout from '@layouts/BuildingLayout.astro';
+import OfficesPageHeader from '@components/OfficesPageHeader.astro';
+import OfficeFilterIsland from '@components/OfficeFilterIsland.astro';
+import ContactCTA from '@components/ContactCTA.astro';
+import { getBuildingBySlug } from '@data/buildings';
+import { officeOffersJsonLd } from '@utils/officeOffers';
+import officesData from '../../../../../public/data/offices.json';
+import { getBuildingEnBySlug } from '@data/buildings-en';
+import { withBase } from '@utils/withBase';
+
+const building = getBuildingBySlug('fidel')!;
+const en = getBuildingEnBySlug('fidel')!;
+
+const title = `Office Rental in ${en.name} Business Loft near Elizarovskaya Metro | ANM`;
+const free = (officesData as any[]).filter((o) => o.available && o.buildingSlug === 'fidel');
+const description = free.length
+  ? `Available offices in Fidel Business Loft near Elizarovskaya metro: ${free.map((o) => `${o.area} m²`).join(', ')}, class B+, ceilings up to 4.2 m. Direct lease from the owner.`
+  : 'Offices in Fidel Business Loft near Elizarovskaya metro, St. Petersburg: class B+, designer loft finishes, 45 to 200 m², ceilings up to 4.2 m. Direct lease from the owner.';
+
+const typicalOffices = [
+  {
+    label: 'Typical office example in Fidel Business Loft',
+    planImage: withBase('/images/drawings/fidel-typical-office.webp'),
+    area: 'from 45 to 200 m²',
+    buildingClass: 'B+',
+    type: 'Private Office / Open Space',
+    pricePerSqm: 'from 1,050 ₽/m²',
+    href: withBase('/en/buildings/fidel/'),
+  },
+];
+
+const jsonLd = officeOffersJsonLd(officesData as any, { locale: 'en', slug: 'fidel' });
+---
+
+<BuildingLayout
+  title={title}
+  description={description}
+  buildingName={en.name}
+  buildingSlug={building.slug}
+  jsonLd={jsonLd}
+>
+  <OfficesPageHeader slug="fidel" locale="en" />
+
+  <section class="offices-section">
+    <div class="container">
+
+      <OfficeFilterIsland buildingSlug="fidel" />
+    </div>
+  </section>
+
+  <ContactCTA />
+</BuildingLayout>
+
+<style>
+  .offices-section {
+    padding-bottom: var(--section-space);
+  }
+
+  .offices-section__title {
+    font-size: var(--text-h1);
+    margin-bottom: var(--space-2xl);
+  }
+</style>

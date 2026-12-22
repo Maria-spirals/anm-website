@@ -1,0 +1,493 @@
+/* ─────────────────────────────────────────────────────────────
+   ANM — dark theme
+
+   Activated by data-theme="dark" on <html>, set before first paint
+   by the inline script in BaseLayout and toggled by the switch in
+   the header. The light theme stays the default; nothing here
+   applies unless the attribute is present.
+
+   The palette echoes the company's other site (anm-bc3): a warm
+   near-black with a faint red cast, gold for labels, burgundy for
+   actions. Measured contrast against --d-bg:
+     text      #EEE8E6  15.5:1
+     secondary #B4ABAD   8.4:1
+     muted     #A39A9C   6.9:1
+     gold      #CFB176   9.1:1
+     bordo     #C46374   4.8:1   (also the CTA's visible edge)
+     border    #726769   3.5:1   (interactive outlines, AA non-text)
+   ───────────────────────────────────────────────────────────── */
+
+:root[data-theme='dark'] {
+  --d-bg: #141112;
+  --d-surface: #1C1819;
+  --d-card: #221D1E;
+  --d-text: #EEE8E6;
+  --d-secondary: #B4ABAD;
+  --d-muted: #A39A9C;
+  --d-gold: #CFB176;
+  --d-bordo: #C46374;
+  --d-hairline: #332D2E;
+  --d-hairline-soft: rgba(238, 232, 230, 0.10);
+  --d-border: #726769;
+  --d-cta: #A81B46;
+  --d-cta-edge: #C46374;
+  --d-cta-hover: #BE2250;
+
+  /* ── The site's own tokens, repointed ── */
+  --color-ink: var(--d-text);
+  --color-text-primary: var(--d-text);
+  --color-text-secondary: var(--d-secondary);
+  --color-text-muted: var(--d-muted);
+  --color-text-inverse: var(--d-text);
+
+  --color-line: var(--d-hairline);
+  --color-line-strong: var(--d-border);
+  --color-border: var(--d-hairline);
+
+  --color-surface-white: var(--d-bg);
+  --color-surface-warm: var(--d-surface);
+  --color-surface-cream: var(--d-surface);
+  --color-surface-dark: var(--d-card);
+  --color-surface-dark-2: var(--d-surface);
+
+  --color-accent: var(--d-gold);
+  --color-accent-yellow: var(--d-gold);
+  --color-cta: var(--d-cta);
+  --color-cta-hover: var(--d-cta-hover);
+  --color-primary: var(--d-cta);
+  --color-primary-dark: var(--d-cta-hover);
+  --color-primary-light: var(--d-bordo);
+
+  /* Drop shadows do nothing on near-black; depth comes from hairlines. */
+  --shadow-sm: none;
+  --shadow-md: 0 10px 30px -14px rgba(0, 0, 0, 0.9);
+  --shadow-lg: 0 24px 60px -28px rgba(0, 0, 0, 0.95);
+
+  color-scheme: dark;
+}
+
+/* ── Typography on a dark ground ──
+   Light type on dark haloes: strokes bloom and look heavier than the
+   same text on white. Three corrections, all small:
+   the text colour is off-white rather than #FFF, macOS renders with
+   the thinner smoothing, and the very large display weights come
+   down a notch. Small text instead gains a little tracking, which is
+   what keeps it legible once the strokes spread. */
+:root[data-theme='dark'] {
+  --weight-thin: 200;
+  --weight-light: 290;
+}
+
+[data-theme='dark'] body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme='dark'] .display,
+[data-theme='dark'] h1 {
+  letter-spacing: -0.026em;
+}
+
+[data-theme='dark'] .eyebrow,
+[data-theme='dark'] .figure__caption,
+[data-theme='dark'] .label,
+[data-theme='dark'] small,
+[data-theme='dark'] .text-caption,
+[data-theme='dark'] .text-micro {
+  letter-spacing: 0.035em;
+}
+
+/* ── Ground ── */
+[data-theme='dark'],
+[data-theme='dark'] body {
+  background-color: var(--d-bg);
+  color: var(--d-text);
+}
+
+/* The light theme alternates white and warm off-white bands; in the dark
+   theme the same rhythm is carried by bg → surface. */
+[data-theme='dark'] .section--warm,
+[data-theme='dark'] .section--cream {
+  background-color: var(--d-surface);
+}
+
+/* Sections that are black by design sit one step lighter than the page,
+   otherwise they vanish into it. */
+[data-theme='dark'] .section--dark {
+  background-color: var(--d-card);
+  color: var(--d-text);
+}
+
+[data-theme='dark'] .section--yellow {
+  background-color: var(--d-card);
+  color: var(--d-text);
+}
+
+/* ── Cards that float over photographs ──
+   In the light theme these are white slabs lifted by a drop shadow.
+   On near-black the shadow is invisible, so a hairline draws the edge. */
+[data-theme='dark'] .showcase__card,
+[data-theme='dark'] .teaser__card,
+[data-theme='dark'] .timeline__card,
+[data-theme='dark'] .header__dropdown-list,
+[data-theme='dark'] .office-card,
+[data-theme='dark'] .building-card__body,
+[data-theme='dark'] .facility-card {
+  background: var(--d-card) !important;
+  border: 1px solid var(--d-hairline);
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* ── Picture frames ──
+   Every keyline, mat and placeholder in the light theme is white or
+   warm paper. Left alone, each one reads as a lit border around the
+   photograph. They all become the ground the photo sits on. */
+
+/* Overlapping tiles on the home showcase: the keyline is the page itself. */
+[data-theme='dark'] .showcase__tile--1 .showcase__tile-media,
+[data-theme='dark'] .showcase__tile--3 .showcase__tile-media {
+  outline-color: var(--d-bg) !important;
+}
+
+/* Sticky amenities photograph — the frame shows through while images cross-fade. */
+[data-theme='dark'] .amenities__frame {
+  background: var(--d-surface) !important;
+}
+
+/* Caption pill sitting on top of a photograph. */
+[data-theme='dark'] .gallery__caption {
+  color: var(--d-text) !important;
+  background: rgba(20, 17, 18, 0.82) !important;
+  backdrop-filter: blur(6px);
+}
+
+/* Frames and mats that carry a background or a hairline. The light theme
+   paints these warm paper (#e9e5de) or white; each component sets it in its
+   own scoped rule, which outranks a plain theme selector, hence important. */
+[data-theme='dark'] .about-media__frame,
+[data-theme='dark'] .aerial__frame,
+[data-theme='dark'] .bh__frame,
+[data-theme='dark'] .strip__frame,
+[data-theme='dark'] .detail__media,
+[data-theme='dark'] .infra__media,
+[data-theme='dark'] .teaser__media,
+[data-theme='dark'] .feature-block__image-wrap,
+[data-theme='dark'] .about-intro__detail,
+[data-theme='dark'] .showcase__tile-media,
+[data-theme='dark'] .gallery__stage,
+[data-theme='dark'] .gallery__thumb,
+[data-theme='dark'] .office-detail__mosaic .tile {
+  background: var(--d-surface) !important;
+}
+
+/* ── Controls that fill with ink ──
+   A handful of controls invert on hover or when selected: black fill, white
+   label. In the dark theme that fill becomes the off-white text colour, so
+   the white label lands on near-white. Gold carries them instead — the label
+   goes dark, which reads at 9:1 where white on gold would be 1.9:1. */
+[data-theme='dark'] .strip__arrow:hover,
+[data-theme='dark'] .strip__arrow:focus-visible,
+[data-theme='dark'] .gallery__arrow:hover,
+[data-theme='dark'] .gallery__arrow:focus-visible,
+[data-theme='dark'] .office-filter__toggle--active,
+[data-theme='dark'] .office-browse__chip.is-active,
+[data-theme='dark'] .btn--dark,
+[data-theme='dark'] .btn--outline:hover {
+  background: var(--d-gold) !important;
+  border-color: var(--d-gold) !important;
+  color: var(--d-bg) !important;
+}
+
+[data-theme='dark'] .btn--dark:hover {
+  background: #DCC18C !important;
+  border-color: #DCC18C !important;
+  color: var(--d-bg) !important;
+}
+
+/* ── Offices browser ──
+   Cards, selects and plan tiles the component paints literal white. */
+[data-theme='dark'] .office-filter__select,
+[data-theme='dark'] .office-card,
+[data-theme='dark'] .office-typical__card {
+  background: var(--d-card) !important;
+  color: var(--d-text);
+}
+
+[data-theme='dark'] .office-detail__tile--plan,
+[data-theme='dark'] .office-typical__image-wrap {
+  background: var(--d-surface) !important;
+}
+
+/* The plan drawings inside them are line art on white paper. */
+[data-theme='dark'] .office-detail__tile--plan img,
+[data-theme='dark'] .office-typical__image {
+  filter: brightness(0.82) saturate(0.95);
+}
+
+/* The availability badge is dark green on pale green; inverted here. */
+[data-theme='dark'] .office-detail__status {
+  color: #8FD9AE !important;
+  background: #123524 !important;
+}
+
+/* The skip link fills with --color-ink and labels itself white; in this
+   theme that colour is the off-white text, so the label would vanish. */
+[data-theme='dark'] .skip-link,
+[data-theme='dark'] .skip-link:focus {
+  background: var(--d-card);
+  color: var(--d-text);
+  outline: 1px solid var(--d-border);
+}
+
+/* ── Territory map labels ── */
+[data-theme='dark'] .map-label {
+  background: rgba(20, 17, 18, 0.9);
+  color: var(--d-text);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='dark'] .map-label--link:hover,
+[data-theme='dark'] .map-label--link:focus-visible {
+  background: var(--d-gold);
+  color: var(--d-bg);
+}
+
+/* Thumbnails and tiles whose selected state is drawn with a light outline. */
+[data-theme='dark'] .gallery__thumb,
+[data-theme='dark'] .office-detail__mosaic .tile {
+  outline-color: var(--d-hairline);
+}
+
+[data-theme='dark'] .gallery__thumb.is-active,
+[data-theme='dark'] .gallery__thumb:hover {
+  outline-color: var(--d-gold);
+}
+
+/* Floor plans are black line art on white paper. Inverting them would
+   make the dimensions unreadable, so the paper stays and is simply
+   taken down a stop and given an edge, so it is a sheet on a table
+   rather than a light box. */
+[data-theme='dark'] .plan img,
+[data-theme='dark'] .office-detail__plan img,
+[data-theme='dark'] .promo__plan img {
+  outline: 1px solid var(--d-hairline);
+}
+
+/* ── Photographs ──
+   A full-brightness photograph against near-black glares. Pulled down
+   a touch, and desaturated a hair, they settle into the page. */
+[data-theme='dark'] .section img,
+[data-theme='dark'] figure img,
+[data-theme='dark'] .showcase__tile-media img,
+[data-theme='dark'] .hero__media img {
+  filter: brightness(0.94) saturate(0.96);
+}
+
+[data-theme='dark'] .plan img,
+[data-theme='dark'] .office-detail__plan img,
+[data-theme='dark'] .promo__plan img {
+  filter: brightness(0.9) saturate(0.95);
+}
+
+/* Line art on white paper — a plan or a drawing is a bright slab next to a
+   photograph, so it comes down further still. */
+[data-theme='dark'] .is-drawing {
+  filter: brightness(0.82) saturate(0.95) !important;
+}
+
+/* Logos and the inverted tenant marks keep their own treatment. */
+[data-theme='dark'] .header__logo img,
+[data-theme='dark'] .footer__logo img,
+[data-theme='dark'] .trust__logo img {
+  filter: none;
+}
+
+/* Tenant logos are dark artwork drawn for a white ground. */
+[data-theme='dark'] .trust:not(.trust--dark) .trust__logo img {
+  filter: brightness(0) invert(1);
+  opacity: 0.72;
+}
+
+[data-theme='dark'] .trust:not(.trust--dark) .trust__logo:hover img {
+  opacity: 1;
+}
+
+/* ── Header ── */
+[data-theme='dark'] .header {
+  --header-bg: rgba(20, 17, 18, 0.92);
+  --header-line: var(--d-hairline);
+  --header-fg: var(--d-text);
+  --header-fg-muted: var(--d-muted);
+}
+
+[data-theme='dark'] .header--overlay:not(.header--solid) {
+  --header-bg: transparent;
+  --header-line: transparent;
+}
+
+[data-theme='dark'] .header__mobile-menu {
+  background: var(--d-bg);
+}
+
+/* ── Buttons and links ──
+   The burgundy fill is too close to the page in luminance to show an
+   edge of its own, so it is outlined in the lighter bordo. */
+[data-theme='dark'] .btn--primary {
+  background: var(--d-cta);
+  border: 1px solid var(--d-cta-edge);
+  color: #fff;
+}
+
+[data-theme='dark'] .btn--primary:hover {
+  background: var(--d-cta-hover);
+  border-color: var(--d-cta-hover);
+}
+
+/* .btn--light sits on a photograph, not on the page, so it keeps the light
+   theme's look: transparent with a white hairline. Only the hover needs
+   fixing — it fills with white and takes its label from --color-ink, which
+   in this theme is the off-white text colour. */
+[data-theme='dark'] .btn--light:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--d-bg);
+}
+
+[data-theme='dark'] .btn--outline,
+[data-theme='dark'] .btn--secondary {
+  border-color: var(--d-border);
+  color: var(--d-text);
+}
+
+[data-theme='dark'] .btn--outline:hover,
+[data-theme='dark'] .btn--secondary:hover {
+  border-color: var(--d-text);
+}
+
+/* Underlined text links draw their rule with a white gradient. */
+[data-theme='dark'] .btn--link,
+[data-theme='dark'] .link-arrow,
+[data-theme='dark'] .section--dark .btn--link,
+[data-theme='dark'] .section--dark .link-arrow,
+[data-theme='dark'] .link-arrow--light {
+  color: var(--d-text);
+  background:
+    linear-gradient(var(--d-gold), var(--d-gold)) left bottom / 0 1px no-repeat,
+    linear-gradient(var(--d-hairline), var(--d-hairline)) left bottom / 100% 1px no-repeat;
+}
+
+[data-theme='dark'] .btn--link:hover,
+[data-theme='dark'] .link-arrow:hover,
+[data-theme='dark'] .link-arrow--light:hover {
+  color: var(--d-gold);
+  background-size: 100% 1px, 100% 1px;
+}
+
+/* ── Form controls and filters ── */
+[data-theme='dark'] input,
+[data-theme='dark'] select,
+[data-theme='dark'] textarea {
+  background: var(--d-surface);
+  border-color: var(--d-border);
+  color: var(--d-text);
+}
+
+[data-theme='dark'] input::placeholder,
+[data-theme='dark'] textarea::placeholder {
+  color: var(--d-muted);
+}
+
+[data-theme='dark'] ::selection {
+  background: var(--d-bordo);
+  color: #fff;
+}
+
+[data-theme='dark'] :focus-visible {
+  outline: 2px solid var(--d-gold);
+  outline-offset: 2px;
+}
+
+/* ── Sections built on literal white ──
+   These set their own light-on-dark palette in the light theme and
+   already read correctly here; they only need their rules softened so
+   the panel does not look wired with white thread. */
+[data-theme='dark'] .mgmt:not(.mgmt--light) {
+  --mgmt-line: var(--d-hairline);
+}
+
+[data-theme='dark'] .trust--dark {
+  background: var(--d-card);
+}
+
+/* ── Footer ──
+   Stays the black band it is in the light theme, and goes a step below
+   the page so it still closes the document rather than merging with it.
+   It takes its colour from --color-surface-dark, which the theme points
+   at the card grey, so it is pinned here instead. */
+[data-theme='dark'] .footer {
+  background-color: #0D0B0C !important;
+  border-top-color: var(--d-hairline);
+}
+
+/* ── The switch itself ── */
+.header__theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-left: 0.1rem;
+  color: var(--header-fg-muted);
+  background: none;
+  border: none;
+  transition: color var(--transition-fast);
+}
+
+.header__theme:hover {
+  color: var(--header-fg);
+}
+
+.header__theme svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* One button, two glyphs: the sun shows while the page is dark (click
+   to go light) and the moon while it is light. */
+.header__theme .icon-sun { display: none; }
+[data-theme='dark'] .header__theme .icon-sun { display: block; }
+[data-theme='dark'] .header__theme .icon-moon { display: none; }
+
+.header__mobile-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0;
+  font-size: var(--text-small);
+  letter-spacing: 0.02em;
+  color: var(--color-text-secondary);
+  background: none;
+  border: none;
+}
+
+.header__mobile-theme svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.header__mobile-theme .icon-sun { display: none; }
+[data-theme='dark'] .header__mobile-theme .icon-sun { display: inline-block; }
+[data-theme='dark'] .header__mobile-theme .icon-moon { display: none; }
+
+/* The label names the theme the button switches to, not the current one. */
+.header__mobile-theme-light { display: none; }
+[data-theme='dark'] .header__mobile-theme-light { display: inline; }
+[data-theme='dark'] .header__mobile-theme-dark { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .header__theme,
+  .header__mobile-theme {
+    transition: none;
+  }
+}

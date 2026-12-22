@@ -1,0 +1,185 @@
+---
+/**
+ * Office rental page (RU + EN).
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHeader from '@components/PageHeader.astro';
+import OfficeFilterIsland from '@components/OfficeFilterIsland.astro';
+import ContactCTA from '@components/ContactCTA.astro';
+import type { Locale } from '@utils/locale';
+import { absoluteUrl } from '@utils/seo';
+import officesData from '../../../public/data/offices.json';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+
+const t = isEn
+  ? {
+      title: 'Office Rental near Elizarovskaya Metro — Available Spaces from the Owner | ANM',
+      description: 'Available offices for rent near Elizarovskaya metro in St. Petersburg: Business Loft Fidel and Business Center ANM on the Neva. Area, floor and price for each space. Direct lease from the owner, from 11 months.',
+      crumbs: [{ label: 'Home', href: '/en/' }, { label: 'Office Rental' }],
+      h1: 'Direct office lease from the owner',
+      stepsEyebrow: 'How it works',
+      stepsTitle: 'From request to move-in',
+      steps: [
+        { title: 'Request', text: 'Call or write to us and tell us about your team and the space you need.' },
+        { title: 'Viewing', text: 'We show you the office at a convenient time and walk you around the territory.' },
+        { title: 'Agreement', text: 'A direct lease with the building owner, for a term from 11 months.' },
+        { title: 'Move-in', text: 'We help with passes, telecom providers and everything your team needs to start.' },
+      ],
+    }
+  : {
+      title: 'Аренда офисов у м. Елизаровская — свободные помещения от собственника | АНМ',
+      description: 'Свободные офисы в аренду у метро Елизаровская: бизнес-лофт Фидель и бизнес-центр АНМ на набережной Невы. Площадь, этаж и цена каждого помещения. Прямая аренда от собственника, от 11 месяцев.',
+      crumbs: [{ label: 'Главная', href: '/' }, { label: 'Аренда' }],
+      h1: 'Прямая аренда офисов от собственника',
+      stepsEyebrow: 'Как мы работаем',
+      stepsTitle: 'От заявки до переезда',
+      steps: [
+        { title: 'Заявка', text: 'Позвоните или напишите нам — расскажите о команде и задачах офиса.' },
+        { title: 'Просмотр', text: 'Покажем помещение в удобное время и проведём по территории.' },
+        { title: 'Договор', text: 'Прямой договор с собственником здания на срок от 11 месяцев.' },
+        { title: 'Переезд', text: 'Поможем с пропусками, подключением связи и всем, что нужно для старта.' },
+      ],
+    };
+
+// Structured data: currently available offices as offers (same source as the listing)
+const available = (officesData as any[]).filter((o) => o.available);
+const jsonLd = available.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: isEn ? 'Available offices near Elizarovskaya metro' : 'Свободные офисы у м. Елизаровская',
+      itemListElement: available.map((o, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'Offer',
+          name: isEn
+            ? `Office ${o.area} m², floor ${o.floor}, ${o.buildingSlug === 'anm' ? 'Business Center ANM' : 'Business Loft Fidel'}`
+            : `Офис ${String(o.area).replace('.', ',')} м², ${o.floor} этаж, ${o.buildingName}`,
+          url: absoluteUrl(`${isEn ? '/en' : ''}/buildings/${o.buildingSlug}/offices/`),
+          businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut',
+          availability: 'https://schema.org/InStock',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: o.totalPrice,
+            priceCurrency: 'RUB',
+            unitText: isEn ? 'month' : 'месяц',
+            unitCode: 'MON',
+          },
+          seller: { '@id': `${absoluteUrl('/')}#organization` },
+          itemOffered: {
+            '@type': 'OfficeSpace',
+            floorSize: { '@type': 'QuantitativeValue', value: o.area, unitCode: 'MTK' },
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: isEn ? 'Pr. Obukhovskoy Oborony, 70' + (o.buildingSlug === 'anm' ? ' bldg. 2' : '') : o.address,
+              addressLocality: isEn ? 'Saint Petersburg' : 'Санкт-Петербург',
+              addressCountry: 'RU',
+            },
+          },
+        },
+      })),
+    }
+  : undefined;
+---
+
+<BaseLayout title={t.title} description={t.description} jsonLd={jsonLd}>
+  <PageHeader breadcrumbs={t.crumbs} title={t.h1} />
+
+  <section class="arenda">
+    <div class="container">
+      <OfficeFilterIsland />
+    </div>
+  </section>
+
+  <section class="steps section section--warm" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="steps__head" data-reveal>
+        <span class="eyebrow">{t.stepsEyebrow}</span>
+        <h2 class="steps__title" id="steps-title">{t.stepsTitle}</h2>
+      </div>
+      <ol class="steps__list">
+        {t.steps.map((s, i) => (
+          <li class="steps__item" data-reveal style={`--reveal-delay: ${i * 80}ms`}>
+            <span class="steps__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="steps__name">{s.title}</h3>
+            <p class="steps__text">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .arenda {
+    padding-bottom: var(--section-space);
+  }
+
+  .steps__head {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .steps__head .eyebrow {
+    margin-bottom: 1rem;
+  }
+
+  .steps__title {
+    font-size: var(--text-h2);
+  }
+
+  .steps__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--grid-gap);
+    counter-reset: step;
+  }
+
+  .steps__item {
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-line-strong);
+  }
+
+  .steps__num {
+    display: block;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    font-size: var(--text-micro);
+    letter-spacing: 0.06em;
+    color: var(--color-cta);
+  }
+
+  .steps__name {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.375rem, 2vw, 1.875rem);
+    font-weight: var(--weight-light);
+    letter-spacing: -0.02em;
+  }
+
+  .steps__text {
+    margin: 0;
+    font-size: var(--text-small);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 1023px) {
+    .steps__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--space-2xl);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .steps__list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

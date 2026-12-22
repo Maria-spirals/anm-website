@@ -1,0 +1,132 @@
+/* ─────────────────────────────────────────────────────────────
+   ANM design tokens — v2 "editorial architecture"
+   Thin Montserrat, square geometry, hairlines, generous air.
+   Legacy token names are kept (mapped onto the new scale) so
+   that every existing component keeps resolving correctly.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* ── Brand palette (brandbook) ── */
+  --color-burgundy: #78004F;          /* Pantone 209 C */
+  --color-red: #B8003C;               /* Pantone 7427 C */
+  --color-gold: #B38026;              /* Pantone 876 C */
+  --color-dark-grey: #3F4F55;
+  --color-silver: #9EA8AD;
+
+  /* ── Functional colours ── */
+  --color-cta: #8A1538;               /* Logo burgundy-red — primary buttons */
+  --color-cta-hover: #6E0F2C;
+  --color-accent: #9C6E1E;            /* Gold, darkened for AA on white — eyebrows, labels */
+
+  --color-ink: #141414;
+  --color-text-primary: #161616;
+  --color-text-secondary: #5C5C5C;    /* 6.6:1 on white */
+  --color-text-muted: #767676;        /* 4.5:1 on white — labels only */
+  --color-text-inverse: #FFFFFF;
+
+  --color-line: #E3E0DA;              /* hairlines */
+  --color-line-strong: #CFCBC4;
+
+  --color-surface-white: #FFFFFF;
+  --color-surface-warm: #F5F3EF;      /* quiet off-white for rhythm */
+  --color-surface-dark: #141414;
+  --color-surface-dark-2: #1D1D1D;
+
+  /* Legacy aliases */
+  --color-primary: var(--color-cta);
+  --color-primary-dark: var(--color-cta-hover);
+  --color-primary-light: var(--color-red);
+  --color-surface-cream: var(--color-surface-warm);
+  --color-accent-yellow: var(--color-gold);
+  --color-border: var(--color-line);
+
+  /* ── Typography ── */
+  --font-sans: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-body: var(--font-sans);
+
+  /* Scale — fluid, light weights carry the large sizes */
+  --text-display: clamp(2.625rem, 4.6vw + 0.75rem, 6rem);     /* 42 → 96 */
+  --text-h1:      clamp(2.25rem, 3.2vw + 0.75rem, 4.25rem);   /* 36 → 68 */
+  --text-h2:      clamp(1.875rem, 2.1vw + 0.8rem, 3.25rem);   /* 30 → 52 */
+  --text-h3:      clamp(1.25rem, 0.7vw + 0.95rem, 1.625rem);  /* 20 → 26 */
+  --text-lead:    clamp(1.0625rem, 0.35vw + 0.95rem, 1.25rem);/* 17 → 20 */
+  --text-body:    1rem;                                        /* 16 */
+  --text-small:   0.875rem;                                    /* 14 */
+  --text-caption: 0.8125rem;                                   /* 13 */
+  --text-micro:   0.75rem;                                     /* 12 */
+
+  /* Legacy aliases */
+  --text-heading: var(--text-h2);
+  --text-h4: var(--text-body);
+
+  --leading-tight: 1.06;
+  --leading-snug: 1.22;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.72;
+
+  --tracking-tight: -0.028em;
+  --tracking-snug: -0.015em;
+  --tracking-wide: 0.08em;
+
+  --weight-thin:      200;
+  --weight-light:     300;
+  --weight-regular:   400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+  --weight-extrabold: 800;
+
+  /* ── Spacing (8px base) ── */
+  --space-xs: 0.25rem;   /* 4 */
+  --space-sm: 0.5rem;    /* 8 */
+  --space-md: 1rem;      /* 16 */
+  --space-lg: 1.5rem;    /* 24 */
+  --space-xl: 2rem;      /* 32 */
+  --space-2xl: 3rem;     /* 48 */
+  --space-3xl: 4rem;     /* 64 */
+  --space-4xl: 6rem;     /* 96 */
+  --space-5xl: 8rem;     /* 128 */
+  --space-6xl: 10rem;    /* 160 */
+
+  --section-space: clamp(5rem, 9vw, 9rem);
+  --section-space-sm: clamp(3.5rem, 6vw, 6rem);
+
+  /* ── Layout ── */
+  --max-width: 82.5rem;        /* 1320 */
+  --max-width-wide: 100rem;    /* 1600 */
+  --max-width-text: 38rem;
+  --grid-columns: 12;
+  --grid-gap: clamp(1rem, 2vw, 2rem);
+  --container-padding: clamp(1.25rem, 4vw, 3rem);
+  --header-height: 5.5rem;
+  --btn-height: 3.5rem;
+
+  /* ── Geometry — square by design ── */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+
+  /* ── Shadows — used sparingly ── */
+  --shadow-sm: 0 1px 2px rgba(20, 20, 20, 0.04);
+  --shadow-md: 0 10px 30px -12px rgba(20, 20, 20, 0.18);
+  --shadow-lg: 0 24px 60px -24px rgba(20, 20, 20, 0.28);
+
+  /* ── Motion ── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-base: 320ms var(--ease-out);
+  --transition-slow: 700ms var(--ease-out);
+
+  /* ── Z-index scale ── */
+  --z-header: 100;
+  --z-subnav: 90;
+  --z-dropdown: 150;
+  --z-overlay: 200;
+  --z-lightbox: 300;
+
+  /* ── Breakpoints (reference only; CSS uses literal media queries) ── */
+  --bp-mobile: 768px;
+  --bp-tablet: 1024px;
+  --bp-desktop: 1440px;
+}

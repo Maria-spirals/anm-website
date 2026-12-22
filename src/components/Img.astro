@@ -1,0 +1,49 @@
+---
+/**
+ * Responsive image backed by public/images/photos (WebP, built by
+ * scripts/add-photo.mjs). Emits srcset + intrinsic size to avoid CLS.
+ *
+ *   <Img name="fidel-lounge" alt="…" />                       — by name
+ *   <Img src="/images/photos/fidel-lounge.webp" alt="…" />    — same photo by path;
+ *       a path outside images/photos is used as-is, without srcset.
+ */
+import media from '@data/media.json';
+import { withBase } from '@utils/withBase';
+
+interface Props {
+  name?: string;
+  src?: string;
+  alt: string;
+  sizes?: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  style?: string;
+}
+
+type Entry = { w: number; h: number; smW: number };
+const manifest = media as Record<string, Entry>;
+
+const { name, src: original, alt, sizes = '100vw', class: className, loading = 'lazy', fetchpriority, style } = Astro.props;
+const key = name ?? original?.match(/^\/images\/photos\/(.+)\.webp$/)?.[1];
+const m = key ? manifest[key] : undefined;
+
+if (key && !m) throw new Error(`Img: unknown photo "${key}" — add it with scripts/add-photo.mjs`);
+
+const src = m ? withBase(`/images/photos/${key}.webp`) : withBase(original ?? '');
+const srcset = m && m.smW < m.w ? `${withBase(`/images/photos/${key}-sm.webp`)} ${m.smW}w, ${src} ${m.w}w` : undefined;
+---
+
+<img
+  src={src}
+  srcset={srcset}
+  sizes={srcset ? sizes : undefined}
+  width={m?.w}
+  height={m?.h}
+  alt={alt}
+  loading={loading}
+  decoding="async"
+  fetchpriority={fetchpriority}
+  class={className}
+  style={style}
+/>

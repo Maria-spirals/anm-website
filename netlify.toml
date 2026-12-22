@@ -1,0 +1,12 @@
+# Preview deploys of this site: the production build, served from the root.
+#
+# The noindex header is written here rather than kept in public/, so it can
+# never travel to the real site.
+
+[build]
+  command = "DEPLOY_TARGET=production pnpm build && pnpm check:media && printf '/*\\n  X-Robots-Tag: noindex\\n' > dist/_headers"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  PNPM_VERSION = "9"

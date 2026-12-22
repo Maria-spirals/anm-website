@@ -1,0 +1,91 @@
+---
+import { withBase } from '@utils/withBase';
+import { absoluteUrl } from '@utils/seo';
+import { getLocaleFromPath } from '@utils/locale';
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+const isEn = getLocaleFromPath(Astro.url.pathname) === 'en';
+
+// BreadcrumbList structured data (rich result in search)
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.label,
+    ...(item.href ? { item: absoluteUrl(item.href) } : {}),
+  })),
+};
+---
+
+<nav class="breadcrumbs container" aria-label={isEn ? 'Breadcrumbs' : 'Навигационная цепочка'}>
+  <ol class="breadcrumbs__list">
+    {items.map((item, index) => (
+      <li class="breadcrumbs__item">
+        {index < items.length - 1 ? (
+          <>
+            <a href={item.href ? withBase(item.href) : undefined} class="breadcrumbs__link">{item.label}</a>
+            <span class="breadcrumbs__sep" aria-hidden="true"></span>
+          </>
+        ) : (
+          <span class="breadcrumbs__current" aria-current="page">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+<style>
+  .breadcrumbs {
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+    padding-bottom: var(--space-md);
+  }
+
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.6rem;
+  }
+
+  .breadcrumbs__item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .breadcrumbs__link,
+  .breadcrumbs__current {
+    font-size: var(--text-caption);
+    letter-spacing: 0.01em;
+  }
+
+  .breadcrumbs__link {
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumbs__link:hover {
+    color: var(--color-ink);
+  }
+
+  .breadcrumbs__sep {
+    width: 0.9rem;
+    height: 1px;
+    background: var(--color-line-strong);
+  }
+
+  .breadcrumbs__current {
+    color: var(--color-ink);
+  }
+</style>

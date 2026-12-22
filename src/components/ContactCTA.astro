@@ -1,0 +1,172 @@
+---
+/**
+ * Closing call-to-action band — aerial photograph, one clear action.
+ * Sits directly above the dark footer on every page.
+ */
+import Img from '@components/Img.astro';
+import { withBase } from '@utils/withBase';
+import { getLocaleFromPath } from '@utils/locale';
+import MailAction from '@components/MailAction.astro';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+
+const currentPath = Astro.url.pathname;
+const locale = getLocaleFromPath(currentPath);
+const isEn = locale === 'en';
+const prefix = isEn ? '/en' : '';
+
+const t = isEn
+  ? {
+      eyebrow: 'Office rental',
+      title: 'Let’s find the right office for your team',
+      text: 'Tell us how many people and what layout you need — we will offer the current options and arrange a viewing.',
+      primary: 'View available offices',
+      secondary: 'Contact us',
+    }
+  : {
+      eyebrow: 'Аренда офисов',
+      title: 'Подберём офис под вашу команду',
+      text: 'Расскажите, сколько сотрудников и какая планировка нужны — предложим актуальные варианты и организуем просмотр.',
+      primary: 'Смотреть свободные офисы',
+      secondary: 'Связаться с нами',
+    };
+
+const { title = t.title, text = t.text } = Astro.props;
+// On rental pages the visitor is already looking at the offices — offer direct contact instead
+const onRental = currentPath.includes('/arenda') || currentPath.includes('/offices');
+
+const mail = isEn
+  ? {
+      label: 'Write to us',
+      subject: 'Office rental at ANM',
+      body: 'Good afternoon,\n\nWe are looking for an office at Aleksandro-Nevskaya Manufaktura.\n\nTeam size:\nArea needed:\nPreferred move-in date:\n\n--\nName:\nCompany:\nPhone:',
+      copy: 'Copy arenda@ukanm.ru',
+      copied: 'Address copied',
+    }
+  : {
+      label: 'Написать нам',
+      subject: 'Аренда офиса в АНМ',
+      body: 'Добрый день!\n\nПодбираем офис на территории Александро-Невской Мануфактуры.\n\nЧисло сотрудников:\nНужная площадь:\nЖелаемый срок заезда:\n\n--\nИмя:\nКомпания:\nТелефон:',
+      copy: 'Скопировать arenda@ukanm.ru',
+      copied: 'Адрес скопирован',
+    };
+---
+
+<section class="cta" aria-labelledby="cta-title">
+  <div class="cta__bg" aria-hidden="true">
+    <Img name="fidel-brickwork" alt="" sizes="100vw" />
+  </div>
+  <div class="cta__inner container">
+    <div class="cta__text" data-reveal>
+      <span class="cta__eyebrow">{t.eyebrow}</span>
+      <h2 class="cta__title" id="cta-title">{title}</h2>
+      <p class="cta__lead">{text}</p>
+    </div>
+    <div class="cta__actions" data-reveal style="--reveal-delay: 120ms">
+      {onRental ? (
+        <MailAction
+          label={mail.label}
+          subject={mail.subject}
+          body={mail.body}
+          copyLabel={mail.copy}
+          copiedLabel={mail.copied}
+          tone="light"
+        />
+      ) : (
+        <a href={withBase(`${prefix}/arenda/`)} class="btn btn--primary btn--block">{t.primary}</a>
+      )}
+      <a href={withBase(`${prefix}/contacts/`)} class="btn btn--light btn--block">{t.secondary}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(5rem, 11vw, 9.5rem);
+    color: #fff;
+    background: var(--color-surface-dark);
+  }
+
+  .cta__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .cta__bg :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cta__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(14, 14, 14, 0.86) 0%, rgba(14, 14, 14, 0.55) 55%, rgba(14, 14, 14, 0.35) 100%),
+      linear-gradient(0deg, rgba(20, 20, 20, 1) 0%, rgba(20, 20, 20, 0) 30%);
+  }
+
+  .cta__inner {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: var(--space-2xl);
+    align-items: end;
+  }
+
+  .cta__text {
+    grid-column: 1 / 8;
+  }
+
+  .cta__eyebrow {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: var(--text-small);
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .cta__title {
+    max-width: 16ch;
+    margin-bottom: 1.25rem;
+    font-size: var(--text-h1);
+    font-weight: var(--weight-thin);
+    letter-spacing: -0.035em;
+    color: #fff;
+  }
+
+  .cta__lead {
+    max-width: 34rem;
+    margin: 0;
+    font-size: var(--text-lead);
+    font-weight: var(--weight-light);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .cta__actions {
+    grid-column: 9 / 13;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+
+  @media (max-width: 1023px) {
+    .cta__text,
+    .cta__actions {
+      grid-column: 1 / 13;
+    }
+
+    .cta__actions {
+      max-width: 26rem;
+    }
+  }
+</style>

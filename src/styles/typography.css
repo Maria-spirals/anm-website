@@ -1,0 +1,121 @@
+/* Montserrat @font-face rules live in BaseLayout.astro (URLs follow the base path). */
+
+/* ── Base typography ── */
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-snug);
+  color: var(--color-text-primary);
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1, .text-h1 {
+  font-size: var(--text-h1);
+  font-weight: var(--weight-light);
+  letter-spacing: var(--tracking-tight);
+}
+
+h2, .text-h2 {
+  font-size: var(--text-h2);
+  font-weight: var(--weight-light);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+h3, .text-h3 {
+  font-size: var(--text-h3);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-snug);
+}
+
+h4, h5, h6, .text-h4 {
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  letter-spacing: 0;
+}
+
+p {
+  margin: 0 0 var(--space-md) 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-cta);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-cta-hover);
+}
+
+::selection {
+  background: var(--color-cta);
+  color: #fff;
+}
+
+/* ── Utility type classes ── */
+.text-display {
+  font-family: var(--font-heading);
+  font-size: var(--text-display);
+  font-weight: var(--weight-light);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.text-lead {
+  font-size: var(--text-lead);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+/* Eyebrow — the gold "Наши объекты:" voice from the brand layout */
+.eyebrow {
+  display: inline-block;
+  font-size: var(--text-small);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0.01em;
+  color: var(--color-accent);
+}
+
+/* Label — small grey key in key/value specs */
+.label, .text-caption, .text-small {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-muted);
+  letter-spacing: 0.01em;
+}
+
+/* Stat numbers */
+.text-stat {
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-light);
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.text-stat-label {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-muted);
+  margin-top: var(--space-sm);
+}

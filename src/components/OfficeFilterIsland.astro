@@ -1,0 +1,91 @@
+---
+import OfficeFilter from './islands/OfficeFilter';
+import './islands/OfficeFilter.css';
+import { withBase } from '@utils/withBase';
+import { getLocaleFromPath } from '@utils/locale';
+import { buildings as allBuildings } from '@data/buildings';
+import { getBuildingEnBySlug } from '@data/buildings-en';
+// Same file the island refreshes from at runtime — baked into the HTML so listings are indexable
+import officesData from '../../public/data/offices.json';
+
+interface Props {
+  buildingSlug?: string;
+}
+
+const { buildingSlug } = Astro.props;
+const currentPath = Astro.url.pathname;
+const locale = getLocaleFromPath(currentPath);
+const isEn = locale === 'en';
+
+// Typical offices shown only when ALL offices in both buildings are occupied (fallback)
+const typicalOfficesRu = [
+  {
+    label: 'Бизнес-лофт Фидель — типовой офис',
+    planImage: '/images/drawings/fidel-typical-office.webp',
+    area: 'от 45 до 200 м²',
+    buildingClass: 'B+',
+    type: 'Кабинет / Open Space',
+    pricePerSqm: 'от 1 050 ₽/м²',
+    href: '/buildings/fidel/',
+  },
+  {
+    label: 'БЦ АНМ — типовой офис',
+    planImage: '/images/drawings/anm-typical-office.webp',
+    area: 'от 55 до 100 м²',
+    buildingClass: 'B',
+    type: 'Кабинет / Open Space',
+    pricePerSqm: 'от 1 350 ₽/м²',
+    href: '/buildings/anm/',
+  },
+];
+
+const typicalOfficesEn = [
+  {
+    label: 'Fidel Business Loft — typical office',
+    planImage: '/images/drawings/fidel-typical-office.webp',
+    area: 'from 45 to 200 m²',
+    buildingClass: 'B+',
+    type: 'Private Office / Open Space',
+    pricePerSqm: 'from 1,050 ₽/m²',
+    href: '/en/buildings/fidel/',
+  },
+  {
+    label: 'ANM Business Center — typical office',
+    planImage: '/images/drawings/anm-typical-office.webp',
+    area: 'from 55 to 100 m²',
+    buildingClass: 'B',
+    type: 'Private Office / Open Space',
+    pricePerSqm: 'from 1,350 ₽/m²',
+    href: '/en/buildings/anm/',
+  },
+];
+
+const typicalOffices = isEn ? typicalOfficesEn : typicalOfficesRu;
+
+const prefix = isEn ? '/en' : '';
+const centres = allBuildings.map((b) => ({
+  slug: b.slug,
+  name: isEn
+    ? (getBuildingEnBySlug(b.slug)?.fullName ?? b.slug)
+    : (b.slug === 'fidel' ? 'Бизнес-лофт Фидель' : 'БЦ АНМ'),
+  href: withBase(`${prefix}/buildings/${b.slug}/offices/`),
+}));
+
+const typicalOfficesWithBase = typicalOffices.map((office) => ({
+  ...office,
+  planImage: withBase(office.planImage),
+  href: withBase(office.href),
+}));
+---
+
+<OfficeFilter
+  client:visible
+  buildingSlug={buildingSlug}
+  contactPhone="+7 (812) 336-55-64"
+  contactEmail="arenda@ukanm.ru"
+  typicalOffices={typicalOfficesWithBase}
+  locale={locale}
+  buildings={centres}
+  allOfficesUrl={withBase(`${prefix}/arenda/`)}
+  initialOffices={officesData as any}
+/>

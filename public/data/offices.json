@@ -1,0 +1,112 @@
+[
+  {
+    "id": "fidel-301",
+    "buildingSlug": "fidel",
+    "buildingName": "Фидель",
+    "area": 45,
+    "floor": 3,
+    "class": "B+",
+    "type": "cabinet",
+    "address": "Пр. Обуховской Обороны, 70",
+    "pricePerSqm": 1200,
+    "totalPrice": 54000,
+    "photos": ["/images/offices/fidel/office-brick-loft.webp", "/images/offices/fidel/office-flexible.webp"],
+    "available": false
+  },
+  {
+    "id": "fidel-302",
+    "buildingSlug": "fidel",
+    "buildingName": "Фидель",
+    "area": 120,
+    "floor": 3,
+    "class": "B+",
+    "type": "open-space",
+    "address": "Пр. Обуховской Обороны, 70",
+    "pricePerSqm": 1100,
+    "totalPrice": 132000,
+    "photos": ["/images/offices/fidel/openspace-loft.webp", "/images/offices/fidel/openspace-mezzanine.webp"],
+    "available": false
+  },
+  {
+    "id": "fidel-401",
+    "buildingSlug": "fidel",
+    "buildingName": "Фидель",
+    "area": 78,
+    "floor": 4,
+    "class": "B+",
+    "type": "cabinet",
+    "address": "Пр. Обуховской Обороны, 70",
+    "pricePerSqm": 1250,
+    "totalPrice": 97500,
+    "photos": ["/images/offices/fidel/meeting-mountain.webp", "/images/offices/fidel/office-layout.webp"],
+    "available": false
+  },
+  {
+    "id": "fidel-501",
+    "buildingSlug": "fidel",
+    "buildingName": "Фидель",
+    "area": 200,
+    "floor": 5,
+    "class": "B+",
+    "type": "open-space",
+    "address": "Пр. Обуховской Обороны, 70",
+    "pricePerSqm": 1050,
+    "totalPrice": 210000,
+    "photos": ["/images/offices/fidel/openspace-modern.webp", "/images/offices/fidel/interior-topfloor.webp"],
+    "available": false
+  },
+  {
+    "id": "anm-601",
+    "buildingSlug": "anm",
+    "buildingName": "БЦ АНМ",
+    "area": 100.8,
+    "floor": 6,
+    "class": "B",
+    "type": "cabinet",
+    "address": "Пр. Обуховской Обороны, 70к2",
+    "pricePerSqm": 1350,
+    "totalPrice": 136080,
+    "photos": [
+      "/images/offices/anm-601/glass-partitions.webp",
+      "/images/offices/anm-601/floor-plan.webp",
+      "/images/offices/anm-601/main-room.webp",
+      "/images/offices/anm-601/corridor-glass.webp",
+      "/images/offices/anm-601/room-window.webp",
+      "/images/offices/anm-601/kitchen.webp"
+    ],
+    "available": true,
+    "description": "Кабинетная планировка со стеклянными перегородками, собственная кухонная зона с мойкой. Свежий ремонт, кондиционирование, высота потолков 3,8 м. Увеличенные окна с видом на Пр. Обуховской Обороны и внутреннюю территорию.",
+    "descriptionEn": "Private office layout with glass partitions, dedicated kitchen area with sink. Fresh renovation, air conditioning, 3.8 m ceiling height. Enlarged windows overlooking Pr. Obukhovskoy Oborony and the inner territory.",
+    "features": [
+      "Кабинетная планировка",
+      "Стеклянные перегородки",
+      "Кухонная зона с мойкой",
+      "Свежий ремонт",
+      "Кондиционирование",
+      "Высота потолков 3,8 м",
+      "Увеличенные окна",
+      "Вид на проспект и территорию"
+    ],
+    "featuresEn": [
+      "Private office layout",
+      "Glass partitions",
+      "Kitchen area with sink",
+      "Fresh renovation",
+      "Air conditioning",
+      "3.8 m ceiling height",
+      "Enlarged windows",
+      "Avenue & courtyard views"
+    ],
+    "ceilingHeight": 3.8,
+    "leaseTerms": {
+      "minTerm": "от 11 месяцев",
+      "minTermEn": "from 11 months",
+      "deposit": "2 месяца",
+      "depositEn": "2 months",
+      "includes": ["НДС 20%", "Коммунальные услуги", "Юридический адрес"],
+      "includesEn": ["VAT 20%", "Utilities", "Legal address"],
+      "extra": ["Телекоммуникации", "Клининг", "Парковка"],
+      "extraEn": ["Telecommunications", "Cleaning", "Parking"]
+    }
+  }
+]
