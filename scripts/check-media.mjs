@@ -42,6 +42,15 @@ for (const file of files) {
   if (size > (ext === '.mp4' ? MAX_VIDEO : MAX_IMAGE)) problems.push(`too heavy (${(size / 1e6).toFixed(1)} MB): ${file}`);
 }
 
+const manifest = JSON.parse(readFileSync('src/data/media.json', 'utf8'));
+for (const name of Object.keys(manifest)) {
+  if (!files.includes(`images/photos/${name}.webp`)) problems.push(`in media.json without a file: ${name}`);
+}
+for (const file of files) {
+  const name = file.match(/^images\/photos\/(.+?)(?:-sm)?\.webp$/)?.[1];
+  if (name && !manifest[name]) problems.push(`not in media.json, add it with pnpm add-photo: ${file}`);
+}
+
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);

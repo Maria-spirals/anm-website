@@ -1,7 +1,7 @@
 # ANM website
 
 Website of the Aleksandro-Nevskaya Manufaktura business centres, in Russian and English.
-Astro, static output. Repo rules: [CLAUDE.md](CLAUDE.md).
+Astro, static output. File rules: [AGENTS.md](AGENTS.md). Project guide: [CLAUDE.md](CLAUDE.md).
 
 ```bash
 pnpm install

@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+File management rules, shared by all agents, are imported here and must be followed:
+
+@AGENTS.md
+
 MAKE COMMITS AFTER EVERYTHING IS WORKING. MAKE THIS FILE ACTUAL AFTER CHANGES.
 
 ## Project Overview
@@ -44,7 +48,7 @@ Pages and layouts are Astro components (`.astro`) — zero JS shipped by default
 2. Create `src/components/MyWidgetIsland.astro` that imports and renders it with a `client:*` directive
 3. Use the island wrapper in pages, not the React component directly
 
-Current islands: `InteractiveMap`, `OfficeFilter` , `TerritoryMap`.
+Current islands: `InteractiveMap`, `OfficeFilter`, `TerritoryMap`.
 
 ### Views (v2 redesign)
 
@@ -53,40 +57,11 @@ Every page in `src/pages/` (RU) and `src/pages/en/` (EN) is a thin wrapper aroun
 Home sections live in `src/components/home/` (`HomeHero`, `BuildingShowcase`, `AmenitiesIndex`, `CompanyTeaser`); reusable sections in `src/components/sections/` (`ManagementServices`, `TrustSection`). Inner pages start with `PageHeader.astro`.
 Building sub-pages (`offices`, `infrastructure`, `how-to-get`) and `legal` are still per-locale files.
 
-### Media: public/ holds only what the site shows
+### Media
 
-Everything in `public/` is deployed, and this GitHub repo is public. So:
+File rules are in [AGENTS.md](AGENTS.md). In code: `<Img name="fidel-lounge" … />` or `<Img src="/images/photos/fidel-lounge.webp" … />` emits srcset and dimensions from `src/data/media.json`. Home showcase copy and photo selection: `src/data/showcase.ts`. Building page heroes double as link previews, so they need a `public/images/og/<name>.jpg`.
 
-1. Every file in `public/` must be used by a page. `pnpm build && pnpm check:media` fails on unused, missing, oversized or badly named files; run it before every commit that touches media.
-2. Web-ready formats only: WebP for images, MP4 (H.264) for video, SVG for icons. The one exception is `public/images/og/*.jpg`, the link-preview images, because some messengers do not show WebP.
-3. Plain kebab-case names. No spaces, Cyrillic, dates or `(1)`.
-4. Raw photos, video masters, presentations and drafts go in `originals/`, never in `public/`.
-
-| Folder | What |
-|--------|------|
-| `public/images/photos/` | Site photos: `name.webp` (up to 2000px) + `name-sm.webp` (up to 1000px), sizes in `src/data/media.json` |
-| `public/images/offices/<office>/` | Photos and plans used by `public/data/offices.json` |
-| `public/images/drawings/`, `map/`, `tenants/`, `og/` | Plans, territory map, tenant logos, link previews |
-| `public/video/` | Hero video and poster |
-
-- Add or replace a photo: `pnpm add-photo <name> <source file>` (add `--og` when it is also a building page hero, which doubles as the link preview). It does not change colours.
-- Use `<Img name="fidel-lounge" … />` or `<Img src="/images/photos/fidel-lounge.webp" … />`; both emit srcset and dimensions.
-- Home showcase copy and photo selection: `src/data/showcase.ts`.
-- Office photo file names containing `plan` are treated as floor plans by `OfficeFilter`.
-
-### originals/ - gitignored, local only
-
-Not backed up by git, so keep a separate copy.
-
-- `originals/public/` - the whole old `public/` folder: raw photos, the 8K video master, the previous JPG set.
-- `originals/unused-code/` - components, data and scripts no page uses, including the old image pipeline with its tone corrections.
-- `originals/exports/`, `screenshots/`, `logo/` - old page exports and logo files.
-
-When replacing or removing something in `public/`, move the source into `originals/` instead of deleting it.
-
-### Hero video
-
-`public/video/anm-top-scrub.mp4` (1920px, 24 fps, keyframe every 12 frames - required for smooth scroll-scrubbing), `anm-top-mobile.mp4` (1280px loop) and `anm-top-poster.webp`, all made from the 8K master `originals/public/territory/ANM_Top.mp4`. Desktop pins the hero for 260vh and maps scroll to `currentTime`; mobile / reduced-motion / Save-Data get a loop or the poster.
+Hero: desktop pins it for 260vh and maps scroll to the video's `currentTime`; mobile / reduced-motion / Save-Data get a loop or the poster.
 
 ### Base URL Handling
 
